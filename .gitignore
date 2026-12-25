@@ -1,0 +1,11 @@
+.DS_Store
+# mais de 100 MB: o GitHub recusa (kpis_detail historicos)
+data/2024/kpis_detail.json
+data/2025/kpis_detail.json
+
+# copias de seguranca nunca vao para o site
+*.bak*
+
+# fora do site do Ranking Scout Center enquanto nao forem refeitos sem dados do clube de origem (25/12/2026)
+comparativo/
+fim-de-contrato/

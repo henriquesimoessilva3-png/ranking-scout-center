@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha do Jogador · Scout Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#0a0a0a; --bg2:#111; --panel:#171717; --panel2:#1e1e1e; --line:#2a2a2a;
+  --gold:#f5c518; --gold2:#c9a40e; --tx:#ececec; --mut:#8a8a8a; --mut2:#5c5c5c;
+  --b:#d9d9d9; --b2:#ff7a59; --ok:#4ade80; --mid:#fbbf24; --bad:#f87171;
+  --head:'Barlow Condensed',sans-serif; --body:'Barlow',sans-serif; --mono:'Space Mono',monospace;
+}
+*{box-sizing:border-box} html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font-family:var(--body);font-size:15px;line-height:1.4}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.top{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.94);backdrop-filter:blur(6px);border-bottom:2px solid var(--gold)}
+.top-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px 16px}
+.brand{font-family:var(--head);font-weight:800;font-size:22px;letter-spacing:.5px;white-space:nowrap;cursor:pointer}
+.brand b{color:var(--gold)}
+.tag{font-family:var(--mono);font-size:10px;color:var(--bg);background:var(--gold);padding:2px 6px;border-radius:3px;margin-left:6px;vertical-align:middle}
+.search{position:relative;flex:1;max-width:520px;margin-left:auto}
+.search input{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--tx);padding:9px 12px 9px 34px;border-radius:8px;font:inherit}
+.search input:focus{outline:none;border-color:var(--gold)}
+.search svg{position:absolute;left:10px;top:10px;opacity:.6}
+.sug{position:absolute;left:0;right:0;top:42px;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.sug div{padding:8px 12px;display:flex;justify-content:space-between;gap:8px;cursor:pointer;border-bottom:1px solid var(--line)}
+.sug div:hover,.sug div.on{background:var(--panel2)}
+.sug small{color:var(--mut);font-family:var(--mono);font-size:11px}
+.wrap{max-width:1280px;margin:0 auto;padding:20px 16px 60px}
+.h1{font-family:var(--head);font-size:30px;font-weight:800;margin:4px 0 2px}
+.sub{color:var(--mut);margin:0 0 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{font-family:var(--head);font-size:18px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin:0 0 12px;color:var(--tx)}
+.card h3 small{font-family:var(--body);text-transform:none;color:var(--mut);font-weight:500;font-size:13px;letter-spacing:0;margin-left:6px}
+.grid{display:grid;gap:14px}
+.mono{font-family:var(--mono)}
+.mut{color:var(--mut)}
+/* explorador */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.filters select,.filters input{background:var(--panel);border:1px solid var(--line);color:var(--tx);padding:8px 10px;border-radius:8px;font:inherit;font-size:14px}
+table{width:100%;border-collapse:collapse}
+th{font-family:var(--mono);font-size:11px;color:var(--mut);font-weight:400;text-align:left;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid #1f1f1f;white-space:nowrap}
+tr.cl{cursor:pointer} tr.cl:hover td{background:var(--panel2)}
+.pill{display:inline-block;font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:20px;border:1px solid var(--gold);color:var(--gold)}
+.ovr{font-family:var(--head);font-weight:800;font-size:20px}
+.tbl-scroll{overflow-x:auto}
+/* ficha */
+.hero{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;background:linear-gradient(120deg,#1a1a1a 0%,#0f0f0f 60%);border:1px solid var(--line);border-radius:14px;padding:18px 22px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(245,197,24,.12),transparent 70%)}
+.foto{position:relative;width:132px;height:132px;border-radius:50%;background:#222;border:3px solid var(--gold);overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:top}
+.escudo{position:absolute;left:100px;top:96px;width:44px;height:44px;background:#fff;border-radius:50%;padding:5px;border:2px solid var(--bg);z-index:2}
+.escudo img{width:100%;height:100%;object-fit:contain}
+.nome{font-family:var(--head);font-size:40px;font-weight:800;line-height:1;margin:0}
+.clube{color:var(--mut);margin:4px 0 10px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:4px 9px;font-size:13px}
+.chip b{font-weight:700}
+.chip.main{border-color:var(--gold);color:var(--gold);font-weight:700}
+.big{text-align:center;min-width:150px;position:relative;z-index:1}
+.big .n{font-family:var(--head);font-weight:800;font-size:64px;line-height:.9;color:var(--gold)}
+.big .l{font-family:var(--mono);font-size:11px;color:var(--mut);text-transform:uppercase}
+.big .r{font-size:15px;margin-top:6px}
+.big .r b{font-size:20px;font-family:var(--head)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi .l{font-family:var(--mono);font-size:10px;color:var(--mut);text-transform:uppercase}
+.kpi .v{font-family:var(--head);font-size:28px;font-weight:800;line-height:1.1}
+.kpi .v small{font-size:15px;color:var(--mut);font-weight:600}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 16px;overflow-x:auto}
+.tabs button{padding:10px 14px;font-family:var(--head);font-size:17px;font-weight:700;letter-spacing:.4px;color:var(--mut);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--tx);border-color:var(--gold)}
+.pane{display:none}.pane.on{display:block}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+/* régua */
+.regua{position:relative;height:64px;margin:6px 8px 0}
+.regua .ln{position:absolute;left:0;right:0;top:30px;height:2px;background:var(--line)}
+.regua .d{position:absolute;top:25px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#3a3a3a;border:1px solid #555}
+.regua .d.me{width:20px;height:20px;top:21px;margin-left:-10px;background:var(--gold);border:2px solid #fff;z-index:3}
+.regua .d.ot{width:16px;height:16px;top:23px;margin-left:-8px;background:var(--b2);border:2px solid #fff;z-index:2}
+.regua .lab{position:absolute;top:0;transform:translateX(-50%);font-family:var(--head);font-weight:700;font-size:14px;white-space:nowrap;color:var(--gold)}
+.regua .lab.ot{top:44px;color:var(--b2)}
+.regua .ax{position:absolute;top:44px;font-family:var(--mono);font-size:10px;color:var(--mut2)}
+/* blocos */
+.blocos{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.bl{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.bl .l{font-family:var(--head);font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.4px}
+.bl .v{font-family:var(--head);font-weight:800;font-size:36px;line-height:1.1}
+.bl .s{font-family:var(--mono);font-size:10px;color:var(--mut)}
+.c-ok{color:var(--ok)}.c-mid{color:var(--mid)}.c-bad{color:var(--bad)}
+.sb{display:grid;grid-template-columns:150px 1fr 54px;align-items:center;gap:10px;margin:8px 0}
+.sb .bar{height:10px;background:#262626;border-radius:6px;overflow:hidden}
+.sb .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:6px}
+.sb .v{font-family:var(--head);font-weight:800;font-size:20px;text-align:right}
+.fortes li{margin:6px 0} .fortes b{font-family:var(--head);font-size:17px}
+/* métricas técnicas */
+.mx{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mrow{display:grid;grid-template-columns:1fr auto auto;gap:4px 10px;align-items:baseline;padding:8px 0;border-bottom:1px solid #222}
+.mrow:last-child{border:0}
+.mrow .l{font-size:14px}
+.mrow .v{font-family:var(--head);font-weight:800;font-size:20px}
+.mrow .p{font-family:var(--head);font-weight:800;font-size:15px;min-width:46px;text-align:center;border-radius:5px;padding:1px 6px;color:#0a0a0a}
+.mini{grid-column:1/-1;position:relative;height:16px}
+.mini .ln{position:absolute;left:0;right:0;top:7px;height:2px;background:#2b2b2b}
+.mini i{position:absolute;top:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#444}
+.mini i.me{width:14px;height:14px;top:1px;margin-left:-7px;background:var(--gold);border:2px solid #fff;z-index:2}
+.mini i.av{width:2px;height:14px;top:1px;margin-left:-1px;border-radius:0;background:var(--mut)}
+/* físico */
+.fx{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.fk{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer}
+.fk.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.fk .l{font-size:13px;color:var(--mut)}
+.fk .v{font-family:var(--head);font-weight:800;font-size:30px;line-height:1.1}
+.fk .v small{font-size:14px;color:var(--mut)}
+.fk .m{font-size:12px;color:var(--mut);font-family:var(--mono)}
+.fk .p{font-family:var(--head);font-weight:800;font-size:18px}
+.chartbox{position:relative;height:300px}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.note b{color:var(--tx)}
+.aviso{border:1px dashed var(--gold2);border-radius:10px;padding:12px 14px;color:#ddd;background:rgba(245,197,24,.05);font-size:14px}
+.sofa{display:flex;gap:8px;flex-wrap:wrap}
+.sofa div{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;text-align:center;min-width:92px}
+.sofa b{display:block;font-family:var(--head);font-size:26px;font-weight:800}
+.sofa small{font-size:11px;color:var(--mut)}
+.cmp-head{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;gap:10px;margin-bottom:10px}
+.cmp-p{display:flex;align-items:center;gap:10px}
+.cmp-p.r{flex-direction:row-reverse;text-align:right}
+.cmp-p img{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--gold)}
+.cmp-p.r img{border-color:var(--b2)}
+.cmp-p b{font-family:var(--head);font-size:22px}
+.cmp-row{display:grid;grid-template-columns:1fr 230px 1fr;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid #222;font-size:14px}
+.cmp-row .a,.cmp-row .b{display:flex;align-items:center;gap:8px}
+.cmp-row .b{flex-direction:row-reverse}
+.cmp-row .bar{flex:1;height:8px;background:#262626;border-radius:5px;overflow:hidden;display:flex}
+.cmp-row .a .bar{justify-content:flex-end}
+.cmp-row .bar i{display:block;height:100%}
+.cmp-row .a .bar i{background:var(--gold)} .cmp-row .b .bar i{background:var(--b2)}
+.cmp-row .n{font-family:var(--head);font-weight:800;font-size:17px;min-width:40px}
+.cmp-row .b .n{text-align:right}
+.cmp-row .lb{text-align:center;font-size:14px;color:var(--tx);line-height:1.2}
+.cmp-row .lb small{display:block;font-size:13px;font-family:var(--head);font-weight:800}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.foot{margin-top:28px;font-size:12px;color:var(--mut2);font-family:var(--mono)}
+@media (max-width:980px){
+  .blocos{grid-template-columns:repeat(3,1fr)} .mx{grid-template-columns:1fr 1fr} .fx{grid-template-columns:repeat(2,1fr)}
+  .g2,.g3{grid-template-columns:1fr} .kpis{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .hero{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .chips{justify-content:center} .escudo{left:96px} .nome{font-size:32px}
+  .mx{grid-template-columns:1fr} .blocos{grid-template-columns:repeat(2,1fr)}
+  .brand span{display:none} .sb{grid-template-columns:110px 1fr 46px}
+  .cmp-row{grid-template-columns:1fr 120px 1fr;gap:6px} .cmp-row .lb{font-size:12px} .cmp-row .n{font-size:15px;min-width:30px}
+}
+.voltar{display:none;align-items:center;gap:6px;background:var(--gold);color:#0a0a0a;font-family:var(--head);font-weight:800;font-size:17px;padding:7px 14px;border-radius:8px;white-space:nowrap}
+body.embed .voltar{display:inline-flex}
+body.embed .brand{display:none}
+.load{padding:60px 0;text-align:center;color:var(--mut);font-family:var(--mono)}
+.arq{display:inline-flex;align-items:center;gap:10px;background:rgba(245,197,24,.08);border:1px solid var(--gold2);border-radius:10px;padding:8px 14px;margin-top:12px}
+.arq .t{font-family:var(--head);font-weight:800;font-size:22px;color:var(--gold)}
+.arq .lt{font-family:var(--head);font-weight:800;font-size:15px;background:var(--gold);color:#0a0a0a;border-radius:5px;padding:1px 7px}
+.arq small{color:var(--mut);font-size:12px;display:block;line-height:1.1}
+.quick{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:14px}
+.fq{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.fq div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.fq b{display:block;font-family:var(--head);font-weight:800;font-size:28px;line-height:1.1}
+.fq span{font-size:12px;color:var(--mut)}
+.fq small{display:block;font-family:var(--mono);font-size:11px;color:var(--mut)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{border:1px solid var(--gold);color:var(--gold);border-radius:8px;padding:9px 16px;font-family:var(--head);font-weight:700;font-size:17px;letter-spacing:.3px}
+.btn.pri{background:var(--gold);color:#0a0a0a}
+.cmp-pick{position:relative;max-width:420px;margin-bottom:14px}
+.cmp-pick input{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--tx);padding:9px 12px;border-radius:8px;font:inherit}
+.cmp-pick .sug{top:40px}
+.semfis{color:var(--mut);padding:18px;border:1px dashed var(--line);border-radius:10px}
+@media (max-width:980px){.quick{grid-template-columns:1fr}.fq{grid-template-columns:repeat(2,1fr)}}
+
+.ini{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-family:var(--head);font-weight:800;font-size:40px;color:var(--gold)}
+.cf{width:54px;height:54px;border-radius:50%;overflow:hidden;border:2px solid var(--gold);background:#222;flex:none}.cf img{width:100%;height:100%;object-fit:cover;object-position:top}.cf .ini{font-size:18px}.cmp-p.r .cf{border-color:var(--b2)}
+/* ===== uma tela só (19/10/26) ===== */
+.chips .arq{margin-top:0;align-self:center}.arq .ax2{display:flex;flex-direction:column;font-size:11px;color:var(--mut);line-height:1.25;border-left:1px solid var(--line);padding-left:8px}.arq .ax2 b{font-family:var(--head);font-size:15px}
+.dq{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dq .fortes{list-style:none;padding-left:0}.dq li{margin:4px 0;line-height:1.2}
+.wrap{padding:10px 16px 0}
+.top-in{padding:7px 16px}
+.hero{padding:10px 18px;gap:16px;border-radius:12px}
+.foto{width:100px;height:100px;border-width:2px}
+.foto img{object-fit:contain;object-position:center bottom;background:#1d1d1d}
+.escudo{left:72px;top:70px;width:34px;height:34px;padding:4px}
+.nome{font-size:32px}.clube{margin:2px 0 6px;font-size:13px}
+.chip{font-size:12px;padding:3px 8px}
+.arq{margin-top:7px;padding:4px 10px;gap:8px}.arq .t{font-size:18px}.arq small{font-size:10px}
+.big{min-width:130px}.big .n{font-size:50px}.big .r{font-size:13px;margin-top:2px}.big .r b{font-size:17px}
+.tabs{margin:8px 0}.tabs button{padding:6px 12px;font-size:16px}
+#pane{overflow:hidden}
+.card{padding:10px 12px;border-radius:10px}.card h3{font-size:15px;margin:0 0 6px}.card h3 small{font-size:12px}
+.t1{display:grid;gap:10px;height:100%}
+.r-res{grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr) auto}.r-res>.card{min-height:0;overflow:hidden}.r-res .c-bl,.r-res .c-rg{grid-column:1/-1}
+.bl{padding:6px}.bl .l{font-size:13px}.bl .v{font-size:28px}
+.fq{gap:6px}.fq div{padding:6px}.fq b{font-size:24px}.fq span{font-size:11px}
+.fortes{margin:2px 0 6px;padding-left:16px;font-size:13px}.fortes li{margin:2px 0}.fortes b{font-size:15px}
+.sm{font-size:10px}.note{font-size:11px;margin-top:6px}
+.regua{height:56px;margin-top:0}.actions{margin-top:4px}.btn{padding:6px 12px;font-size:15px}
+.r-tec{grid-auto-rows:1fr}.r-tec .card{overflow:hidden}
+.mrow{padding:4px 0;gap:2px 8px}.mrow .l{font-size:13px}.mrow .v{font-size:17px}.mrow .p{font-size:13px;min-width:40px}
+.mini{height:12px}.mini .ln{top:5px}.mini i{top:3px;width:6px;height:6px;margin-left:-3px}.mini i.me{width:11px;height:11px;top:0;margin-left:-5px}.mini i.av{height:11px;top:0}
+.r-fis{grid-template-rows:auto 1fr}.fx{grid-template-columns:repeat(8,1fr);gap:6px}
+.fk{padding:7px 8px}.fk .l{font-size:11px;line-height:1.15;min-height:26px}.fk .v{font-size:22px}.fk .v small{font-size:11px}.fk .p{font-family:var(--head);font-weight:800;font-size:15px}.fk .m{font-size:10px}
+.cg{display:flex;flex-direction:column;min-height:0}.cg .chartbox{flex:1;height:auto;min-height:160px}
+.tj td{padding:5px 8px}.tj th{padding:5px 8px}
+.cmp-top{display:grid;grid-template-columns:1fr minmax(260px,420px) 1fr;gap:12px;align-items:center;margin-bottom:8px}
+.cmp-top .cmp-pick{margin:0;max-width:none}
+.r-cmp{grid-template-columns:1fr 1fr 1fr}.r-cmp .card{display:flex;flex-direction:column;min-height:0}
+.chartbox.cr{flex:1;height:auto;min-height:200px}
+.cmp-row{grid-template-columns:1fr 110px 1fr;padding:5px 0}.cmp-row .lb{font-family:var(--head);font-weight:700;font-size:14px}
+@media (max-width:980px){#pane{overflow:visible}.t1{height:auto}.r-res,.r-cmp,.r-tec{grid-template-columns:1fr!important}.fx{grid-template-columns:repeat(2,1fr)}.cg .chartbox,.chartbox.cr{height:260px;flex:none}.cmp-top{grid-template-columns:1fr}}
+/* ===== Resumo (19/10/26) ===== */
+.tj th.gi{color:#d9d9d9}.tj{font-size:13px}.tj td,.tj th{padding:5px 6px}.tjg{max-width:300px;overflow:hidden;text-overflow:ellipsis}.tj th.gf{color:var(--gold)}
+.r-res{grid-template-columns:1.15fr .75fr 1.1fr!important;grid-template-rows:auto minmax(0,1fr) auto!important}
+.r-res .c-bl,.r-res .c-rg{grid-column:1/-1}
+.cfis,.cpos{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.cfz{display:grid;grid-template-rows:1fr 1fr;gap:10px;min-height:0}
+.fz{border-width:1px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-evenly}
+.fz.ok{border-color:rgba(74,222,128,.55);background:linear-gradient(180deg,rgba(74,222,128,.07),transparent 60%)}
+.fz.bad{border-color:rgba(248,113,113,.55);background:linear-gradient(180deg,rgba(248,113,113,.07),transparent 60%)}
+.fz.ok h3{color:#4ade80}.fz.bad h3{color:#f87171}
+.fzr{margin:2px 0}.fzt{display:flex;align-items:baseline;gap:8px;font-size:13px}.fzt span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fzt em{font-style:normal;font-size:11px;color:var(--mut);white-space:nowrap}.fzt b{font-family:var(--head);font-size:17px}
+.fz.ok .fzt b{color:#4ade80}.fz.bad .fzt b{color:#f87171}
+.fzb{height:5px;background:#262626;border-radius:4px;overflow:hidden;margin:2px 0}.fzb i{display:block;height:100%}
+.fz.ok .fzb i{background:#4ade80}.fz.bad .fzb i{background:#f87171}
+.fzr small{font-size:10.5px;color:var(--mut)}
+.pp{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center}
+.pp svg{width:100%;height:100%;max-height:100%}
+.ppl div{display:grid;grid-template-columns:44px 1fr 38px;align-items:center;gap:6px;margin:5px 0;font-size:12px}
+.ppl span{font-family:var(--mono);color:#d9d9d9}.ppl span.g{color:var(--gold)}
+.ppl i{height:6px;border-radius:4px;background:#2a2a2a;position:relative;display:block}
+.ppl i{background:linear-gradient(90deg,#d9d9d9 0 100%) no-repeat;background-size:100% 100%}
+.ppl b{font-family:var(--head);font-size:15px;text-align:right}
+.ppl small{display:block;font-size:10px;color:var(--mut);margin-top:6px}
+.forma{flex:1;min-height:70px;display:flex;flex-direction:column;margin-top:10px}
+.fbars{flex:1;position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;align-items:end;padding-bottom:14px;margin-top:6px;min-height:50px}
+.fbars>div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.fbars>div i{display:block;background:var(--gold);border-radius:3px 3px 0 0;min-height:2px}
+.fbars>div span{position:absolute;bottom:-14px;left:0;right:0;text-align:center;font-size:9px;color:var(--mut);font-family:var(--mono)}
+.fbars .fmed{position:absolute;left:0;right:0;border-top:1px dashed #9a9a9a;z-index:2;height:0;margin-bottom:14px}
+@media (max-width:980px){.r-res{grid-template-columns:1fr!important}.cfz{grid-template-rows:auto auto}.pp{height:260px}}
+
+/* ===== ajuste telas baixas / Mac (20/10/26) ===== */
+.cmp-row .a,.cmp-row .b{min-width:0}.cmp-row .bar{min-width:50px}.cmp-row{padding:3px 0}.cmp-top{margin-bottom:6px}.cmp-p .cf{width:44px;height:44px}.cmp-p b{font-size:19px}
+.r-cmp .chartbox.cr{min-height:150px}
+.mreg{position:relative;height:14px;margin:6px 4px 0;min-width:150px}
+.mreg .ln{position:absolute;left:0;right:0;top:6px;height:2px;background:#3a3a3a}
+.mreg i{position:absolute;top:4px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#555}
+.mreg i.me{top:1px;width:12px;height:12px;margin-left:-6px;background:var(--gold);border:2px solid #fff;z-index:2}
+.big .r{white-space:nowrap}
+.r-res{grid-template-columns:1.25fr .85fr 1fr 1fr!important;grid-template-rows:auto minmax(250px,1fr)!important}
+.r-res .c-bl{grid-column:1/-1}
+#pane{overflow-y:auto!important;overflow-x:hidden}
+.fq{grid-template-columns:1fr 1fr!important}
+.fq div{padding:6px 4px;min-width:0}.fq span{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fq b{font-size:22px}.fq small{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.fz{justify-content:flex-start;gap:4px}
+.fzr{margin:3px 0}.fzt span{white-space:normal;line-height:1.15;font-size:12.5px}.fzt b{flex:none}
+.fzr em{display:block;font-style:normal;font-size:10.5px;color:var(--mut);margin-top:1px}
+.pp{grid-template-columns:1fr!important;grid-template-rows:minmax(0,1fr) auto;align-items:stretch}
+.pp svg{min-height:90px}
+.ppl div{grid-template-columns:40px 1fr 34px;margin:2px 0}
+.cmp-pick.mini{margin-top:4px;max-width:240px}.cmp-pick.mini input{padding:4px 8px;font-size:12px}.cmp-pick.mini .sug{top:30px;min-width:320px}
+@media (max-height:760px){
+  .hero{padding:8px 14px}.foto{width:78px;height:78px}.escudo{left:54px;top:52px;width:28px;height:28px}
+  .nome{font-size:26px}.clube{margin:0 0 4px}.chip{padding:2px 7px;font-size:11.5px}.arq{margin-top:5px;padding:3px 8px}
+  .big .n{font-size:40px}.tabs{margin:6px 0}.tabs button{padding:4px 10px;font-size:15px}
+  .bl{padding:4px}.bl .v{font-size:22px}.card h3{margin-bottom:4px}
+  .r-res{grid-template-rows:auto minmax(190px,1fr)!important;gap:8px}
+  .c-bl{padding:6px 10px}.c-bl h3{font-size:13px;margin:0 0 4px}.blocos{gap:6px}.bl{padding:2px 4px}.bl .l{font-size:11px}.bl .v{font-size:19px;line-height:1.05}
+  .card{padding:7px 10px}.card h3{font-size:13px}
+  .fq{gap:4px}.fq div{padding:3px 4px}.fq span{font-size:10px}.fq b{font-size:17px;line-height:1.05}.fq small{font-size:9.5px}
+  .forma{min-height:50px;margin-top:4px}.fbars{min-height:34px}
+  .fzr{margin:1px 0}.fzt span{font-size:11.5px}.fzt b{font-size:15px}.fzr em{font-size:10px}.fzb{height:4px;margin:1px 0}
+  .ppl div{margin:1px 0}.ppl small{margin-top:2px}
+  .cmp-row{padding:0}.cmp-row .n{font-size:14px}.cmp-row .lb{font-size:12.5px}.cmp-top{margin-bottom:4px}.cmp-p .cf{width:38px;height:38px}.cmp-p b{font-size:17px}.cmp-pick.mini{margin-top:2px}
+  .r-cmp .chartbox.cr{min-height:120px}.legend{margin-top:2px;font-size:11px}
+}
+.chips .chip{align-self:center}
+@media (max-width:1150px){.r-res{grid-template-columns:1.2fr .8fr 1fr 1fr!important}.fzt span{font-size:11.5px}.fq b{font-size:19px}}
+@media (max-width:900px){.r-res{grid-template-columns:1fr 1fr!important}}
+@media (max-width:980px){.r-res{grid-template-columns:1fr!important}}
+
+/* ===================== TEMA ESCURO AZUL (20/10/26, inspirado no 2º vídeo do Pedro) ===================== */
+/* 23/10/26: cores do Ranking (preto, branco e o dourado do Ranking) no lugar do azul */
+:root{--bg:#0a0a0a;--bg2:#0d0d0d;--panel:#141414;--panel2:#1c1c1c;--line:#2b2b2b;--gold:#f5c518;--gold2:#c9a40e;
+ --tx:#f2f2f2;--mut:#999999;--mut2:#666666;--b:#d9d9d9;--b2:#ffffff;--ok:#3dbf6b;--mid:#f0b429;--bad:#e5534b;
+ --head:'Inter',sans-serif;--body:'Inter',sans-serif;--mono:'Inter',sans-serif}
+body{background:var(--bg);font-size:14px;letter-spacing:-.005em}
+.side{position:fixed;left:0;top:0;bottom:0;width:196px;background:var(--bg2);border-right:1px solid var(--line);padding:14px 10px;z-index:30;display:flex;flex-direction:column;gap:2px}
+.sbrand{font-weight:800;font-size:17px;padding:4px 8px 12px;color:#fff}.sbrand b{color:var(--gold2);margin-right:4px}
+.sgr{font-size:11px;color:var(--mut2);text-transform:uppercase;letter-spacing:.06em;margin:12px 8px 4px;font-weight:600}
+.si{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:7px;color:#c4c4c4;font-size:13px;font-weight:500;text-align:left;width:100%}
+.si span{width:18px;text-align:center;opacity:.8}.si em{font-style:normal}
+.si:hover{background:#1e1e1e;color:#fff}.si.on{background:rgba(245,197,24,.14);color:#fff}.si.on span{color:var(--gold)}
+.voltar{background:var(--gold)!important;color:#0a0a0a!important;font-family:var(--body)!important;font-weight:600!important;font-size:13px!important;border-radius:8px!important;padding:7px 12px!important}
+.voltar.sv{display:none;margin:0 0 6px;justify-content:center}
+body.embed .voltar.sv{display:flex}body.embed .top .voltar{display:none!important}
+.top{left:196px;right:0;background:rgba(12,12,12,.95);border-bottom:1px solid var(--line)}
+.top,.wrap{margin-left:196px}
+.top-in{max-width:none;padding:8px 20px}.brand{display:none}
+.search input{background:#161616;border-color:var(--line);border-radius:8px;font-size:13px}
+.wrap{max-width:none;padding:12px 20px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.card h3,.c-bl h3{font-family:var(--body);text-transform:none;letter-spacing:0;font-weight:600;font-size:14px;color:#fff}
+.card h3 small{font-weight:400;color:var(--mut)}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:12px}.hero:after{display:none}
+.foto{border:2px solid #333333;background:#1e1e1e}.foto img{background:#1e1e1e}
+.escudo{background:#fff;border-color:var(--panel)}
+.nome{font-family:var(--body);font-weight:700;letter-spacing:-.02em}
+.clube{color:var(--mut)}
+.chip{background:#222222;border:1px solid transparent;border-radius:6px;color:#d0d0d0}.chip b{color:#fff}
+.chip.main{background:rgba(61,191,107,.14);color:#3dbf6b;border-color:transparent}
+.arq{background:rgba(245,197,24,.08);border:1px solid rgba(245,197,24,.35);border-radius:10px}
+.arq .t{font-family:var(--body);font-weight:700;color:#fff;font-size:16px}.arq small{color:#bdbdbd;letter-spacing:.04em}
+.arq .lt{background:var(--gold);color:#0a0a0a;font-family:var(--body)}
+.big .l{font-family:var(--body);letter-spacing:.06em;font-weight:600;color:var(--mut)}
+.big .n{font-family:var(--body);font-weight:800;color:#fff;letter-spacing:-.03em}
+.big .r b{font-family:var(--body)}
+.tabs{border-bottom:1px solid var(--line)}
+.tabs button{font-family:var(--body);font-weight:600;font-size:13.5px;letter-spacing:0;color:var(--mut);border-bottom-width:2px}
+.tabs button.on{color:#fff;border-color:var(--gold2)}
+.bl{background:#1c1c1c;border:1px solid var(--line);border-radius:10px}
+.bl .l{font-family:var(--body);text-transform:none;font-weight:500;color:var(--mut);letter-spacing:0}
+.bl .v,.fq b,.fk .v,.mrow .v,.fzt b,.cmp-row .n,.ovr,.ppl b,.sofa b{font-family:var(--body);font-weight:800;letter-spacing:-.02em}
+.fq div,.fk{background:#1c1c1c;border:1px solid var(--line);border-radius:10px}
+.fk.on{border-color:var(--gold2);box-shadow:0 0 0 1px var(--gold2) inset}
+.mrow .p{font-family:var(--body);border-radius:20px;font-size:12px;padding:1px 8px}
+.mini i{background:#3a3a3a}.mini .ln,.regua .ln,.mreg .ln{background:#333333}.regua .d,.mreg i{background:#3a3a3a;border-color:#4a4a4a}
+.regua .lab{font-family:var(--body);color:var(--gold)}.regua .lab.ot{color:var(--b2)}
+.fz.ok{border-color:rgba(61,191,107,.45);background:linear-gradient(180deg,rgba(61,191,107,.08),transparent 55%)}
+.fz.bad{border-color:rgba(229,83,75,.45);background:linear-gradient(180deg,rgba(229,83,75,.08),transparent 55%)}
+.fz.ok h3,.fz.ok .fzt b{color:#3dbf6b}.fz.bad h3,.fz.bad .fzt b{color:#e5534b}
+.fz.ok .fzb i{background:#3dbf6b}.fz.bad .fzb i{background:#e5534b}
+.ppl span{font-family:var(--body);font-weight:600;color:#bdbdbd}.ppl span.g{color:var(--gold)}.ppl i{background:linear-gradient(90deg,#f2f2f2 0 100%) no-repeat}
+.fbars>div i{background:var(--gold);border-radius:4px 4px 0 0}.fbars>div span{font-family:var(--body)}
+.btn{border-color:var(--line);color:#d0d0d0;font-family:var(--body);font-weight:600;font-size:13px;border-radius:8px;background:#1c1c1c}
+.btn.pri{background:var(--gold);border-color:var(--gold);color:#0a0a0a}
+.mono{font-family:var(--body)}.sm{letter-spacing:.04em;font-weight:600}
+th{font-family:var(--body);font-weight:600;letter-spacing:.03em}
+.tj th.gf{color:#bdbdbd}.tj th.gi{color:#3dbf6b}
+.cmp-row .a .bar i{background:var(--gold)}.cmp-row .b .bar i{background:var(--b2)}
+.cmp-row .lb{font-family:var(--body);font-weight:600}
+.cmp-p .cf{border-color:var(--gold)}.cmp-p.r .cf{border-color:var(--b2)}
+.ini{color:#bdbdbd;font-family:var(--body)}
+.aviso{border-color:rgba(245,197,24,.4);background:rgba(245,197,24,.06)}
+.c-ok{color:#3dbf6b}.c-mid{color:#f0b429}.c-bad{color:#e5534b}
+.sug{background:#161616;border-color:var(--line)}.sug div:hover,.sug div.on{background:#222222}
+.legend{font-family:var(--body)}
+@media (max-width:1180px){.side{width:58px;padding:12px 6px}.si em,.sgr,.sbrand,.voltar.sv{display:none!important}.si{justify-content:center}.top,.wrap{margin-left:58px}.top{left:58px}
+  body.embed .top .voltar{display:inline-flex!important}}
+@media (max-width:700px){.side{display:none}.top,.wrap{margin-left:0}.top{left:0}}
+
+/* encaixe fino do tema escuro (20/10/26) */
+.cmp-row{grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr)!important}
+.cmp-row .lb{font-size:11.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp-row .bar{min-width:24px!important}
+.fz{justify-content:flex-start}
+@media (max-height:760px){
+  .hero{gap:12px;padding:8px 14px}.foto{width:66px;height:66px}.escudo{left:44px;top:42px;width:26px;height:26px}
+  .nome{font-size:22px}.clube{font-size:12px;margin:0 0 4px}.chips{gap:4px}.chip{font-size:11px;padding:2px 6px}
+  .arq{padding:2px 8px}.arq .t{font-size:14px}.arq .ax2 b{font-size:13px}.big .n{font-size:36px}.big .r{font-size:12px}
+  .cg .chartbox{min-height:110px}.fk .l{min-height:0}
+}
+.pamodo{float:right;display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.pamodo button{font-size:11.5px;font-weight:600;padding:3px 9px;color:var(--mut);background:transparent}
+.pamodo button.on{background:var(--gold);color:#0a0a0a}
+/* ===== Perfis de jogo (23/10/26) ===== */
+.pjc{cursor:pointer}.pjc .lt{color:#0a0a0a!important}
+.r-pj{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:10px;height:100%}
+.r-pj>.card{min-height:0;overflow-y:auto}
+.pjp{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:8px}
+.pjp.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.pjh{display:flex;align-items:center;gap:8px}.pjh b{font-size:14px;color:#fff}.pjh em{margin-left:auto;font-style:normal;font-weight:800;font-size:22px}
+.pjtag{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--gold);color:#0a0a0a;border-radius:4px;padding:1px 5px}
+.pjtag.t{background:#3a3a3a;color:#fff}
+.pjp small{display:block;color:var(--mut);font-size:11.5px;line-height:1.3;margin-top:3px}
+.pjp .fzb{height:6px;margin:5px 0 2px}
+.pjtit{font-size:15px;color:#fff;margin:0 0 2px}.pjtit b{color:var(--gold)}
+.pjbl{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:12px 0 4px;border-bottom:1px solid var(--line);padding-bottom:3px}
+.pjm{display:grid;grid-template-columns:minmax(170px,1.3fr) 76px minmax(120px,2fr) 44px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid #1f1f1f}
+.pjm .l{font-size:13px;color:#e8e8e8}.pjm .l i{font-style:normal;color:var(--gold);letter-spacing:1px;font-size:10px;margin-left:4px}
+.pjfis{font-size:9.5px;font-weight:700;background:#2b2b2b;color:#d9d9d9;border-radius:4px;padding:1px 5px;margin-left:5px;vertical-align:1px}
+.pjm .v{font-weight:800;font-size:16px;text-align:right;line-height:1.1}.pjm .v small{display:block;font-weight:400;font-size:10.5px;color:var(--mut)}
+.pjbar{position:relative;height:9px;background:#262626;border-radius:5px}
+.pjbar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.pjbar b{position:absolute;top:-4px;width:0;height:17px;border-left:2px dashed #fff;margin-left:-1px}
+.pjm .p{font-weight:800;font-size:16px;text-align:right}
+/* ===== Atributos da posição (23/10/26) ===== */
+.cpa{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.cpa .rosa{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.cpa svg{width:100%;height:100%;max-height:100%}
+.cpa .rleg{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--mut);margin-top:2px}
+.cpa .rleg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.cpa .rsub{text-align:center;font-size:11px;color:var(--mut);margin-top:1px}
+.cfz2{display:grid;grid-template-rows:1fr 1fr;gap:10px;min-height:0}
+.cfz2 .fz{min-height:0}
+.r-res{grid-template-columns:1.05fr 1.45fr .7fr 1fr!important}
+@media (max-width:1150px){.r-res{grid-template-columns:1fr 1.3fr .7fr 1fr!important}}
+@media (max-width:980px){.r-res{grid-template-columns:1fr!important}.cpa .rosa{height:320px;flex:none}}
+@media (max-height:760px){.cpa .rleg{font-size:10.5px}.cpa .rsub{font-size:10px}.cfz2{gap:8px}}
+
+/* 18/12/2026: faixa de velocidade e explicação do % nos cards do físico */
+.fx-fa{font-size:10.5px;line-height:1.25;opacity:.7;margin:1px 0 3px}
+.fx-leg{margin:8px 0 12px;font-size:12px;line-height:1.5;opacity:.85}
+
+/* ===================== 18/12/2026 (Henrique): visual do Scout Center (azul) + versão clara ===================== */
+:root{--bg:#050607;--bg2:#08090b;--panel:#0e1014;--panel2:#14171d;--line:#1d2128;--gold:#4c8dfa;--gold2:#8fb8ff;--acc-rgb:76,141,250;
+ --tx:#e9ecf1;--mut:#a0a8b6;--mut2:#6c7482;--b:#d9d9d9;--b2:#ff9f43;--ok:#22c55e;--mid:#f5b83d;--bad:#ef3f5c;--forte:#fff;--on-acc:#fff;--si-tx:#c4c9d2}
+:root[data-tema="claro"]{color-scheme:light;--bg:#f3f5f8;--bg2:#fff;--panel:#fff;--panel2:#f1f4f8;--line:#dde3ea;--gold:#2463eb;--gold2:#1d55d1;--acc-rgb:36,99,235;
+ --tx:#1b2230;--mut:#566173;--mut2:#8591a1;--b:#3b4250;--b2:#e8590c;--ok:#16a34a;--mid:#c98a06;--bad:#dc2646;--forte:#0b0f17;--si-tx:#374151}
+.voltar,.btn.pri,.pamodo button.on,.arq .lt,.pjtag,.mrow .p,.tag{color:var(--on-acc)!important}
+.sbrand,.si:hover,.si.on,.card h3,.c-bl h3,.chip b,.arq .t,.big .n,.tabs button.on,.pjh b,.pjtit{color:var(--forte)!important}
+.si{color:var(--si-tx)!important}.si:hover{background:var(--panel2)!important}.si.on{background:rgba(var(--acc-rgb),.14)!important}
+.foto,.cf,.foto img{background:var(--panel2)!important}
+.mrow,.cmp-row,td,.pjm{border-bottom-color:var(--line)!important}
+.hero{background:linear-gradient(120deg,var(--panel) 0%,var(--bg2) 60%)!important}
+.hero:after{background:radial-gradient(circle,rgba(var(--acc-rgb),.14),transparent 70%)!important}
+.aviso{color:var(--tx)!important;background:rgba(var(--acc-rgb),.08)!important;border-color:rgba(var(--acc-rgb),.4)!important}
+.arq{background:rgba(var(--acc-rgb),.08)!important;border-color:rgba(var(--acc-rgb),.35)!important}
+.top{background:color-mix(in srgb,var(--bg) 94%,transparent)!important}
+.pjtag.t{background:var(--panel2)!important;color:var(--tx)!important}
+.regua .d.me,.regua .d.ot,.mini i.me,.mreg i.me{border-color:var(--bg)!important}
+.pjbar b{border-left-color:var(--tx)!important}
+.search svg{stroke:var(--tx)}
+.sbrand b{color:var(--gold)!important}
+.tema-bt{flex:none;width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--panel);display:inline-flex;align-items:center;justify-content:center;color:var(--tx)}
+.tema-bt:hover{border-color:var(--gold)}.tema-bt svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2}
+.colar-bt{flex:none;height:34px;padding:0 12px;border-radius:9px;border:1px solid var(--gold);color:var(--gold);font-weight:600;font-size:13px;background:transparent}
+.colar-bt:hover{background:rgba(var(--acc-rgb),.12)}
+:root{--trilho:#262b33;--ponto:#3a404a;--ponto-b:#4a515c}
+:root[data-tema="claro"]{--trilho:#e3e8ef;--ponto:#c5cdd8;--ponto-b:#aeb8c5}
+.search input{background:var(--panel)!important;color:var(--tx)!important}.sug{background:var(--panel)!important;box-shadow:0 10px 30px rgba(0,0,0,.25)!important}
+.chip{background:var(--panel2)!important;color:var(--tx)!important;border-color:var(--line)!important}
+.bl,.fq div,.fk,.btn{background:var(--panel2)!important}.btn{color:var(--tx)!important}
+.fzb,.sb .bar,.cmp-row .bar{background:var(--trilho)!important}
+.ln,.mini .ln,.regua .ln,.mreg .ln{background:var(--trilho)!important}
+.mini i,.regua .d,.mreg i{background:var(--ponto)!important;border-color:var(--ponto-b)!important}
+/* selos do app: letra física e seta técnica (mesmas cores do Scout Center: A+ azul) */
+.sc-lt{display:inline-block;min-width:28px;padding:0 6px;border-radius:10px;font-weight:800;font-size:12.5px;line-height:20px;color:#fff;text-align:center;margin-right:5px}
+.sc-lt.Ap{background:#2f6bff}.sc-lt.A{background:#16a34a}.sc-lt.B{background:#d39b06}.sc-lt.C{background:#dc2646}
+.sc-sg{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;font-weight:800;font-size:10.5px;color:#fff;margin-right:5px}
+.sc-sg.t{background:#2f6bff}.sc-sg.v{background:#16a34a}.sc-sg.a{background:#d39b06}.sc-sg.r{background:#dc2646}
+.chip.sc{display:inline-flex;align-items:center;gap:4px}.chip.sc .sc-lt,.chip.sc .sc-sg{margin-right:1px}
+.colado-av{margin:0 0 12px;padding:9px 12px;border-radius:9px;border:1px solid rgba(var(--acc-rgb),.45);background:rgba(var(--acc-rgb),.08);font-size:13px;color:var(--tx)}
+/* janela de colar */
+#rkcModal .cx{border:1px solid var(--line);border-radius:8px;padding:10px;margin:10px 0}
+#rkcModal textarea{width:100%;box-sizing:border-box;margin:6px 0;font:11px/1.35 ui-monospace,monospace;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:6px}
+#rkcModal .bt{display:inline-flex;align-items:center;height:32px;padding:0 13px;border-radius:8px;border:1px solid var(--line);font-weight:600;font-size:13px;color:var(--tx)}
+#rkcModal .bt.pri{background:var(--gold);border-color:var(--gold);color:#fff}
+</style>
+</head>
+<body>
+<aside class="side">
+  <div class="sbrand"><b>Scout</b> Center</div>
+  <button class="voltar sv" onclick="fechar()">&larr; Voltar ao ranking</button>
+  <div class="sgr">Scouting</div>
+  <button class="si" onclick="go('')"><span>&#9783;</span><em>Explorar jogadores</em></button>
+  <div class="sgr">Ficha do jogador</div>
+  <button class="si" data-t="resumo" onclick="F&&aba('resumo')"><span>&#9673;</span><em>Resumo</em></button>
+  <button class="si" data-t="perfil" onclick="F&&aba('perfil')"><span>&#9733;</span><em>Perfil de jogo</em></button>
+  <button class="si" data-t="tecnico" onclick="F&&aba('tecnico')"><span>&#9638;</span><em>Técnico</em></button>
+  <button class="si" data-t="fisico" onclick="F&&aba('fisico')"><span>&#9889;</span><em>Físico jogo a jogo</em></button>
+  <button class="si" data-t="jogos" onclick="F&&aba('jogos')"><span>&#9776;</span><em>Jogos</em></button>
+  <button class="si" data-t="comparar" onclick="F&&aba('comparar')"><span>&#8646;</span><em>Comparar</em></button>
+</aside>
+<div class="top"><div class="top-in">
+  <button class="voltar" id="voltar" title="Fechar a ficha e voltar ao ranking (Esc)">&larr; Voltar ao ranking</button>
+  <div class="brand" onclick="go('')"><b>Scout Center</b> <span>Ficha do Jogador</span></div>
+  <div class="search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="q" placeholder="Buscar outro jogador, clube ou liga…" autocomplete="off">
+    <div class="sug" id="sug"></div>
+  </div>
+  <button class="colar-bt" id="colarBt" style="display:none" title="Colar o físico (CSV do SkillCorner) e o técnico (export do Wyscout) deste jogador. Vale no Ranking, na Análise Individual (:5058/:5059) e aqui.">&#9998; Colar físico/técnico</button>
+  <button class="tema-bt" id="temaBt" type="button"></button>
+</div></div>
+<div class="wrap" id="app"><div class="load">carregando…</div></div>
+<script>
+// 28/10/26 (Henrique): arquétipo físico fora da ficha até existir o estudo da Série A (o que havia era a regra da Série B do Santa Cruz).
+// Os dados continuam sendo gerados; para voltar a mostrar, trocar para true.
+const MOSTRAR_ARQ_FISICO = false;
+
+/* Ficha do Jogador — gerada por Portal Ranking/gerar_ficha_web.py a partir de ficha_molde.html. NÃO editar o gerado. */
+const QS=new URLSearchParams(location.search);
+const EMBED=QS.get('embed')==='1';
+if(EMBED)document.body.classList.add('embed');
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=(v,d=1)=>v==null?'–':(Math.abs(v)>=1000?Math.round(v).toLocaleString('pt-BR'):(+v).toLocaleString('pt-BR',{maximumFractionDigits:d}));
+const pcls=p=>p==null?'mut':p>=70?'c-ok':p>=40?'c-mid':'c-bad';
+/* 18/12/2026 (Henrique): cada indicador físico diz a faixa de velocidade que conta (SkillCorner) e o % diz o que é */
+const FAIXA={'Distância total':'tudo o que correu, em qualquer velocidade','Distância em corrida':'correndo entre 15 e 20 km/h','Distância em alta velocidade':'correndo entre 20 e 25 km/h','Distância em alta intensidade':'tudo acima de 20 km/h (alta velocidade + sprint)','Sprints':'arrancadas acima de 25 km/h','Acelerações fortes':'acelerações acima de 3 m/s²','Frenagens fortes':'frenagens acima de 3 m/s²','Velocidade máxima':'pico de velocidade (PSV-99: a mais alta que ele sustenta, sem picos falsos)'};
+const PCTX=p=>p==null?'sem comparação':'melhor que '+p+'% da posição na liga';
+const pbg=p=>p==null?'#555':p>=70?'#4ade80':p>=40?'#fbbf24':'#f87171';
+const dbr=s=>s?s.slice(0,10).split('-').reverse().join('/'):'–';
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const ligaDe=pk=>pk.split(' - ').slice(-1)[0];
+let charts=[];const kill=()=>{charts.forEach(c=>c.destroy());charts=[]};
+/* 18/12/2026: cores vindas do tema (Scout Center azul / claro) */
+const CV=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function C(k,a){ const m={acc:'--gold',tx:'--tx',grid:'--line',line:'--line',panel:'--panel',mut:'--mut',bg:'--bg'}; const v=CV(m[k]||k)||'#888'; if(a==null) return v;
+  const h=v.replace('#',''); return h.length===6?'rgba('+parseInt(h.slice(0,2),16)+','+parseInt(h.slice(2,4),16)+','+parseInt(h.slice(4,6),16)+','+a+')':v; }
+function temaChart(){ if(window.Chart){Chart.defaults.color=C('mut');Chart.defaults.font.family="'Inter',sans-serif";Chart.defaults.borderColor=C('line');} }
+const SOL='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>', LUA='<svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
+function aplicaTema(t,salva){ const claro=t==='claro'; if(claro) document.documentElement.dataset.tema='claro'; else delete document.documentElement.dataset.tema;
+  if(salva) try{localStorage.setItem('ficha_tema',claro?'claro':'escuro')}catch(e){}
+  const b=document.getElementById('temaBt'); if(b){ b.innerHTML=claro?LUA:SOL; b.title=claro?'Mudar para o fundo escuro':'Mudar para a versão branca'; }
+  temaChart(); try{ if(typeof F!=='undefined'&&F&&typeof TAB!=='undefined') aba(TAB); }catch(e){} }
+(function(){ let t='escuro'; try{ t=localStorage.getItem('ficha_tema')||localStorage.getItem('hub_tema')||'escuro'; }catch(e){} aplicaTema(t,false);
+  document.getElementById('temaBt').onclick=()=>aplicaTema(document.documentElement.dataset.tema==='claro'?'escuro':'claro',true);
+  /* dentro do Scout Center o Ranking repassa o tema do hub para cá */
+  window.addEventListener('message',e=>{ const d=e.data||{}; if(d.scoutcenter==='tema'&&d.tema) aplicaTema(d.tema==='claro'?'claro':'escuro',false); });
+  try{ if(window.parent!==window) window.parent.postMessage({scoutcenter:'pede-tema'},'*'); }catch(e){}
+  if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){ const sb=document.querySelector('.sbrand'); if(sb) sb.innerHTML='<b>Scout</b> Center'; const br=document.querySelector('.brand'); if(br) br.innerHTML='<b>Scout Center</b> <span>Ficha do Jogador</span>'; } })();
+
+/* ---------- voltar ao ranking (modo por cima) ---------- */
+function fechar(){ if(window.parent!==window) window.parent.postMessage({fichaFechar:1},'*'); else history.back(); }
+$('#voltar').onclick=fechar;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&EMBED&&document.activeElement!==$('#q'))fechar()});
+
+/* ---------- dados sob demanda ---------- */
+const LIGAS={};let IDX=null;
+async function liga(nome){ if(!LIGAS[nome]) LIGAS[nome]=fetch('data/liga/'+slug(nome)+'.json').then(r=>{if(!r.ok)throw new Error('liga');return r.json()}); return LIGAS[nome]; }
+async function indice(){ if(!IDX) IDX=fetch('data/indice.json').then(r=>r.json()).then(d=>{d.j.forEach(x=>x.s=(x[1]+' '+x[2]+' '+x[3]).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase());return d}); return IDX; }
+/* 18/12/2026: letra física (A+/A/B/C) e seta técnica do app Santa Cruz (base do Campograma), por jogador */
+let SCAPP=null; const pkN=pk=>String(pk||'').replace(/\s*\([^)]*\)/g,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+async function carregaSC(){ if(SCAPP) return SCAPP; try{ const r=await fetch('data/sc_app.json',{cache:'no-store'}); SCAPP=r.ok?await r.json():{j:{}}; }catch(e){ SCAPP={j:{}}; } return SCAPP; }
+const SC_LETRA={'A+':'A+ · explosivo e com volume','A':'A · tipo físico de quem sobe na posição','B':'B · outro tipo','C':'C · tipo de quem cai'};
+const SC_SETA={top:['▲','t','Top da posição: 80%+ dos fundamentais técnicos no nível de quem sobe'],v:['▲','v','Atende: 60%+ dos fundamentais técnicos no nível de quem sobe'],a:['↔','a','Médio: 35% a 60% dos fundamentais técnicos'],r:['▼','r','Abaixo: menos de 35% dos fundamentais técnicos']};
+function scChips(j){ const x=SCAPP&&SCAPP.j&&SCAPP.j[pkN(j.pk)]; if(!x) return ''; const [L,tipo,seta,si]=x; let h='';
+  if(L) h+=`<span class="chip sc" title="Letra física (régua do app Santa Cruz, contra quem sobe da Brasil B): ${esc(SC_LETRA[L]||L)}${tipo?' · '+esc(tipo):''}"><span class="sc-lt ${L==='A+'?'Ap':L}">${esc(L)}</span>${esc(tipo||'Físico')}</span>`;
+  const sg=SC_SETA[seta]; if(sg) h+=`<span class="chip sc" title="Seta técnica (régua do app Santa Cruz): ${esc(sg[2])}"><span class="sc-sg ${sg[1]}">${sg[0]}</span>Técnico${si?` <b>${si[0]}</b> de <b>${si[1]}</b>`:''}</span>`;
+  return h; }
+const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname); let COL={pk:null,e:null};
+async function carregaColado(pk){ COL={pk,e:null}; if(!LOCAL) return; try{ const r=await fetch('/api/colados/get?pk='+encodeURIComponent(pk)).then(x=>x.json()); COL.e=r.entrada||null; }catch(e){} }
+async function jogador(pk){ await carregaSC(); await carregaColado(pk); const L=await liga(ligaDe(pk)); const j=L.jogadores[pk]; if(!j) return null; return {...j,pk,liga:L.liga,G:L.grupos[j.g],fis_ate:L.fis_ate,periodo:L.periodo}; }
+
+/* ---------- busca ---------- */
+function ligarBusca(inp,box,onPick,filtro){
+  let hits=[],sel=-1;
+  inp.addEventListener('input',async()=>{
+    const t=inp.value.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+    if(t.length<2){box.style.display='none';return}
+    const d=await indice();
+    hits=d.j.filter(x=>x.s.includes(t)&&(!filtro||filtro(x))).sort((a,b)=>b[6]-a[6]).slice(0,8);sel=-1;
+    box.innerHTML=hits.map((h,i)=>`<div data-i="${i}"><span>${esc(h[1])} <small>${esc(h[2])} · ${esc(h[4])}</small></span><small>${esc(h[3])} · ${h[6]??''}</small></div>`).join('')||'<div><small>Nenhum jogador</small></div>';
+    box.style.display='block';
+  });
+  box.addEventListener('mousedown',e=>{const d=e.target.closest('[data-i]');if(d){box.style.display='none';inp.value='';onPick(hits[+d.dataset.i][0])}});
+  inp.addEventListener('keydown',e=>{
+    if(!hits.length)return;
+    if(e.key==='ArrowDown')sel=Math.min(sel+1,hits.length-1);else if(e.key==='ArrowUp')sel=Math.max(sel-1,0);
+    else if(e.key==='Enter'){box.style.display='none';inp.value='';onPick(hits[Math.max(sel,0)][0]);return}else return;
+    e.preventDefault();[...box.children].forEach((c,i)=>c.classList.toggle('on',i===sel));
+  });
+  inp.addEventListener('blur',()=>setTimeout(()=>box.style.display='none',150));
+}
+ligarBusca($('#q'),$('#sug'),pk=>go(pk));
+function go(pk){location.hash=pk?encodeURIComponent(pk):''}
+
+/* ---------- explorador (só fora do ranking) ---------- */
+let FILT={l:'Brasil A',g:'',imax:'',mmin:450};
+async function explorador(){
+  kill();const d=await indice();
+  const LG=[...new Set(d.j.map(x=>x[3]))].sort(),GR=[...new Set(d.j.map(x=>x[4]))].sort();
+  $('#app').innerHTML=`<div class="h1">Explorar jogadores</div><p class="sub">Ranking ${esc(d.periodo)} · <b class="mono">${d.j.length.toLocaleString('pt-BR')}</b> jogadores. Clique para abrir a ficha.</p>
+  <div class="filters"><select id="fl"><option value="">Todas as ligas</option>${LG.map(l=>`<option ${l===FILT.l?'selected':''}>${esc(l)}</option>`).join('')}</select>
+  <select id="fg"><option value="">Todas as posições</option>${GR.map(g=>`<option ${g===FILT.g?'selected':''}>${esc(g)}</option>`).join('')}</select>
+  <input id="fi" type="number" placeholder="Idade até" value="${FILT.imax}" style="width:110px"><input id="fm" type="number" placeholder="Minutos mín." value="${FILT.mmin}" style="width:130px"></div>
+  <div class="card tbl-scroll"><table><thead><tr><th>#</th><th>JOGADOR</th><th>CLUBE</th><th>LIGA</th><th>POSIÇÃO</th><th>IDADE</th><th>MIN</th><th>OVERALL</th></tr></thead><tbody id="tb"></tbody></table></div>`;
+  const lista=()=>{const r=d.j.filter(x=>(!FILT.l||x[3]===FILT.l)&&(!FILT.g||x[4]===FILT.g)&&(!FILT.imax||x[5]<=+FILT.imax)&&(!FILT.mmin||x[7]>=+FILT.mmin)).sort((a,b)=>b[6]-a[6]).slice(0,150);
+    $('#tb').innerHTML=r.map((x,i)=>`<tr class="cl" data-pk="${esc(x[0])}"><td class="mut mono">${i+1}</td><td><b>${esc(x[1])}</b></td><td>${esc(x[2])}</td><td class="mut">${esc(x[3])}</td><td>${esc(x[4])}</td><td class="mono">${x[5]??'–'}</td><td class="mono">${(x[7]||0).toLocaleString('pt-BR')}</td><td class="ovr">${x[6]??'–'}</td></tr>`).join('')||'<tr><td colspan="8" class="mut">Nenhum jogador</td></tr>';};
+  $('#tb').addEventListener('click',e=>{const t=e.target.closest('tr[data-pk]');if(t)go(t.dataset.pk)});
+  ['fl','fg','fi','fm'].forEach(id=>$('#'+id).addEventListener('input',()=>{FILT={l:$('#fl').value,g:$('#fg').value,imax:$('#fi').value,mmin:$('#fm').value};lista()}));
+  lista();
+}
+
+/* ---------- ficha ---------- */
+let F=null,TAB='resumo',FISK=3,CMP=null;
+const LISTA=(QS.get('lista')||'').toUpperCase();
+function foto(j){const u=j.tm&&j.tm.foto;return u?u.replace('/portrait/small/','/portrait/header/'):null}
+function escudo(j){return j.tm&&j.tm.clube_id?`https://tmssl.akamaized.net/images/wappen/head/${j.tm.clube_id}.png`:null}
+function iniciais(n){return esc(n.split(/[ .]+/).filter(Boolean).slice(-2).map(x=>x[0]).join(''))}
+function fotoHTML(j,cls='foto'){const u=foto(j);return `<div class="${cls}">${u?`<img src="${u}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ini',textContent:'${iniciais(j.n)}'}))">`:`<span class="ini">${iniciais(j.n)}</span>`}</div>`}
+async function ficha(pk){
+  kill();$('#app').innerHTML='<div class="load">carregando a ficha…</div>';
+  let j;try{j=await jogador(pk)}catch(e){j=null}
+  if(!j){$('#app').innerHTML=`<div class="aviso">Jogador não encontrado na base do Ranking deste período.<br><span class="mono mut">${esc(pk)}</span></div>`;return}
+  { const cb=document.getElementById('colarBt'); if(cb){ cb.style.display=LOCAL?'':'none'; cb.onclick=()=>colarAbrir(j); } }
+  F=j;CMP=(window._manterCmp&&window._manterCmp.pk!==j.pk)?window._manterCmp:null;window._manterCmp=null;window.scrollTo(0,0);
+  const gl=j.g.toLowerCase(),esc_=escudo(j);
+  const alt=j.tm&&j.tm.alt&&Math.round(j.tm.alt*100)!==j.alt?`<b>${j.alt}</b> cm <span class="mut">(TM ${Math.round(j.tm.alt*100)})</span>`:`<b>${j.alt||'–'}</b> cm`;
+  const nasc=(j.tm&&j.tm.nasc)||j.sc_nasc;
+  $('#app').innerHTML=`
+  <div class="hero">
+    <div style="position:relative">${fotoHTML(j)}${esc_?`<div class="escudo"><img src="${esc_}" alt="" onerror="this.parentNode.remove()"></div>`:''}</div>
+    <div style="position:relative;z-index:1">
+      <h1 class="nome">${esc(j.n)}</h1>
+      <div class="clube">${esc(j.c)} · ${esc(j.liga)} · ${esc(j.pais||'')}</div>
+      <div class="chips">
+        ${LISTA?`<span class="chip main">Lista ${esc(LISTA)}</span>`:''}
+        <span class="chip">${esc(j.g)} · ${esc(j.pos)}</span>
+        <span class="chip" title="${nasc?'nascido em '+dbr(nasc):''}"><b>${j.i??'–'}</b> anos</span>
+        <span class="chip">Pé <b>${esc(j.pe||'–')}</b></span><span class="chip">${alt}</span>
+        <span class="chip">Contrato até <b>${j.ct?j.ct.slice(0,7).split('-').reverse().join('/'):'–'}</b></span>
+        ${j.tm&&j.tm.valor?`<span class="chip">Valor <b>${esc(j.tm.valor.replace(/\.$/,''))}</b></span>`:''}
+      ${scChips(j)}
+      ${(MOSTRAR_ARQ_FISICO&&j.arq)?`<div class="arq" title="Estudo Série A: z contra os ${j.arq.n} jogadores do setor (${esc(j.arq.setor)}) no Brasil A com físico SkillCorner. Explosão = velocidade máxima, sprints, ações de alta intensidade e arrancadas; Volume = distância por 90. Letra pela intensidade: A+ ≥ 90%, A ≥ 67%, B 33–67%, C < 33%."><div><small>ARQUÉTIPO FÍSICO · VS SÉRIE A</small><span class="t">${esc(j.arq.t)}</span></div><span class="lt">${esc(j.arq.l)}</span><div class="ax2"><span>Explosão <b class="${pcls(j.arq.pe)}">${j.arq.pe}%</b></span><span>Volume <b class="${pcls(j.arq.pv)}">${j.arq.pv}%</b></span></div></div>`:''}${pjChip(j)}
+      </div>
+    </div>
+    <div class="big" title="Fontes: Wyscout ${esc(j.periodo)} (${j.min?j.min.toLocaleString('pt-BR'):0} min em ${j.jg} jogos) · SkillCorner jogo a jogo até ${dbr(j.fis_ate)} · arquétipo: estudo Série A (passe o mouse no quadro do arquétipo) · foto, escudo e valor: Transfermarkt"><div class="l">Overall Ranking</div><div class="n">${fmt(j.o,1)}</div><div class="r"><b>${j.rank}º</b> de <b>${j.ng}</b> <span class="mut">${esc(gl)}s · ${esc(j.liga)}</span></div>${miniRegua(j)}</div>
+  </div>
+  <div class="tabs" id="tabs">${[['resumo','Resumo'],['perfil','Perfil de jogo'],['tecnico','Técnico'],['fisico','Físico jogo a jogo'],['jogos','Jogos'],['comparar','Comparar']].map(([k,l])=>`<button data-t="${k}" class="${k===TAB?'on':''}">${l}</button>`).join('')}</div>
+  <div id="pane"></div>`;
+  $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)aba(b.dataset.t)});
+  aba(TAB);
+}
+function aba(t){TAB=t;[...$('#tabs').children].forEach(x=>x.classList.toggle('on',x.dataset.t===t));document.querySelectorAll('.si[data-t]').forEach(x=>x.classList.toggle('on',x.dataset.t===t));kill();ajustaPane();({resumo,perfil,tecnico,fisico,jogos,comparar})[t]();}
+/* uma tela só: o painel ocupa exatamente o que sobra da janela (no celular rola normal) */
+function ajustaPane(){const p=$('#pane');if(!p)return;if(innerWidth<=980){p.style.height='';return}p.style.height=Math.max(250,innerHeight-p.getBoundingClientRect().top-8)+'px';}
+addEventListener('resize',()=>{if(F&&$('#pane')){ajustaPane();aba(TAB)}});
+const H=()=>($('#pane').clientHeight||600);
+
+const ancora=x=>x>85?'transform:translateX(-100%)':x<15?'transform:none':'';
+function regua(lista,val,lab,outro){
+  const vs=lista.map(x=>x[2]).filter(v=>v!=null);if(!vs.length)return'';
+  const mn=Math.min(...vs),mx=Math.max(...vs),p=v=>((v-mn)/(mx-mn||1)*100);
+  return `<div class="regua"><div class="ln"></div>${lista.map(x=>x[2]==null?'':`<i class="d" style="left:${p(x[2])}%" title="${esc(x[0])} (${esc(x[1])}) ${x[2]}"></i>`).join('')}
+  ${outro?`<i class="d ot" style="left:${p(outro.v)}%"></i><span class="lab ot" style="left:${p(outro.v)}%;${ancora(p(outro.v))}">${esc(outro.lab)} ${fmt(outro.v,1)}</span>`:''}
+  <i class="d me" style="left:${p(val)}%"></i><span class="lab" style="left:${p(val)}%;${ancora(p(val))}">${esc(lab)} ${fmt(val,1)}</span>
+  <span class="ax" style="left:0">${fmt(mn,1)}</span><span class="ax" style="right:0">${fmt(mx,1)}</span></div>`;
+}
+function destaques(j,n=3){
+  const all=j.b.flatMap(b=>b[2]).filter(l=>l[3]!=null);
+  const li=l=>`<li><b class="${pcls(l[3])}">${l[3]}%</b> ${esc(l[0])}<br><span class="mut">${fmt(l[1],2)} · liga ${fmt(l[2],2)}</span></li>`;
+  return [[...all].sort((a,b)=>b[3]-a[3]).slice(0,n).map(li).join(''),[...all].sort((a,b)=>a[3]-b[3]).slice(0,n).map(li).join('')];
+}
+const FQ=[7,3,4,0];   // velocidade máx, alta intensidade, sprints, distância
+/* campinho: coordenadas (x 0-100 da esquerda p/ direita, y 0-100 do ataque p/ defesa) */
+const POSXY={GK:[50,94],CB:[50,80],LCB:[36,80],RCB:[64,80],LB:[14,72],RB:[86,72],LWB:[12,60],RWB:[88,60],
+ DM:[50,64],LDM:[38,64],RDM:[62,64],LCM:[36,52],RCM:[64,52],DMF:[50,64],LDMF:[38,64],RDMF:[62,64],CM:[50,52],CMF:[50,52],LCMF:[38,52],RCMF:[62,52],
+ LM:[16,46],RM:[84,46],AM:[50,38],AMF:[50,38],LAMF:[34,36],RAMF:[66,36],LW:[16,28],RW:[84,28],LWF:[22,22],RWF:[78,22],
+ CF:[50,14],LF:[38,16],RF:[62,16]};
+/* A SkillCorner chama de LM/RM os meias do lado do trio de meio-campo (4-3-3), nao o meia aberto.
+   Para volante, medio, meia e defensores isso virava "LM" na ponta do campinho (Pedro, 18/11/26:
+   Joao Miguel, Miraima). Para esses grupos LM/RM entram como CM (Henrique, 18/11/26: "Ajustar RCM e LCM para CM"). */
+const SC_CENTRAL={LM:'CM',RM:'CM'};
+const GRUPO_CENTRAL=/^(Volante|Medio|Médio|Meia|Zagueiro|Lateral)/;
+function posicoesJogadas(j){
+  const c={};let tot=0;
+  const central=GRUPO_CENTRAL.test(j.g||'');
+  if(j.fj&&j.fj.length){j.fj.forEach(x=>{let p=x[4];if(central&&SC_CENTRAL[p])p=SC_CENTRAL[p];if(POSXY[p]){c[p]=(c[p]||0)+1;tot++}})}
+  if(!tot){(j.pos||'').split(/,\s*/).forEach((p,i)=>{if(POSXY[p]){c[p]=(c[p]||0)+(3-Math.min(i,2));tot+=3-Math.min(i,2)}})}
+  return {lista:Object.entries(c).map(([p,n])=>[p,Math.round(100*n/tot)]).sort((a,b)=>b[1]-a[1]),fonte:j.fj&&j.fj.length?'SkillCorner, jogos dos últimos 12 meses':'posições do Wyscout'};
+}
+function campinho(j){
+  const {lista,fonte}=posicoesJogadas(j);if(!lista.length)return '<div class="semfis">Sem posições registradas.</div>';
+  const mx=lista[0][1];
+  const dots=lista.map(([p,v],i)=>{const [x,y]=POSXY[p],r=8.5+6*v/mx;const dentro=true,tx=x,an='middle';
+    return `<circle cx="${x}" cy="${y*1.5}" r="${r}" fill="${i===0?'#f2f2f2':'#bdbdbd'}" fill-opacity="${i===0?.95:.75}" stroke="#0a0a0a" stroke-width="1"/>`+
+      `<text x="${tx}" y="${y*1.5+(dentro?2.9:2.6)}" text-anchor="${an}" font-size="${r>=11?8:6.8}" font-weight="800" font-family="Inter,sans-serif" fill="#0a0a0a">${v}%</text>`}).join('');
+  return `<div class="pp"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMid meet">
+   <rect x="1" y="1" width="98" height="148" rx="3" fill="${C('panel')}" stroke="${C('line')}"/>
+   <line x1="1" y1="75" x2="99" y2="75" stroke="${C('line')}"/><circle cx="50" cy="75" r="12" fill="none" stroke="${C('line')}"/>
+   <rect x="25" y="1" width="50" height="22" fill="none" stroke="${C('line')}"/><rect x="25" y="127" width="50" height="22" fill="none" stroke="${C('line')}"/>${dots}</svg>
+   <div class="ppl">${lista.slice(0,6).map(([p,v],i)=>`<div><span class="${i===0?'g':''}">${p}</span><i style="width:${v}%"></i><b>${v}%</b></div>`).join('')}<small>${fonte}</small></div></div>`;
+}
+function fortesCard(j,cls,titulo,ls){
+  return `<div class="card fz ${cls}"><h3>${titulo}</h3>${ls.map(l=>`<div class="fzr" title="${esc(l[0])}: ${fmt(l[1],2)} · média da liga ${fmt(l[2],2)}"><div class="fzt"><span>${esc(l[0])}</span><b>${l[3]}%</b></div><div class="fzb"><i style="width:${l[3]}%"></i></div><em>${fmt(l[1],2)} · liga ${fmt(l[2],2)}</em></div>`).join('')}</div>`;
+}
+function miniRegua(j){
+  const L=(j.G&&j.G.regua||[]).filter(x=>x[2]!=null);if(L.length<3)return'';
+  const vs=L.map(x=>x[2]),mn=Math.min(...vs),mx=Math.max(...vs),p=v=>((v-mn)/(mx-mn||1)*100);
+  return `<div class="mreg" title="Overall dos ${L.length} ${esc(j.g.toLowerCase())}s da liga · cada ponto é um jogador"><div class="ln"></div>${L.map(x=>`<i style="left:${p(x[2])}%" title="${esc(x[0])} (${esc(x[1])}) ${x[2]}"></i>`).join('')}<i class="me" style="left:${p(j.o)}%"></i></div>`;
+}
+/* Atributos da posição (desenho próprio, 23/10/26): cada eixo é uma fatia em 10 blocos, na cor do percentil
+   (verde 70+, amarelo 40–69, vermelho <40). Dois modos (botão no card): PERCENTIL (blocos = percentil na liga) e
+   VALOR REAL (blocos = valor entre o menor e o maior da liga). Nos dois, a linha tracejada branca marca a MÉDIA da
+   liga (a mesma "média da liga" do painel do Ranking) e o texto traz valor e média.
+   Dado por eixo (gerar_ficha_web.py): [rótulo, valor, percentil, média, percentil da média, mínimo, máximo, aproximado] */
+let PAMODO='pct';try{PAMODO=localStorage.getItem('ficha_pa_modo')||'pct'}catch(e){}
+function quebra(t,n=17){const w=t.split(' '),l=[''];w.forEach(x=>{if((l[l.length-1]+' '+x).trim().length>n&&l[l.length-1])l.push(x);else l[l.length-1]=(l[l.length-1]+' '+x).trim()});return l}
+function paModo(m){PAMODO=m;try{localStorage.setItem('ficha_pa_modo',m)}catch(e){};const b=$('#rosaBox');if(b&&F)b.innerHTML=rosaPA(F);document.querySelectorAll('.pamodo button').forEach(x=>x.classList.toggle('on',x.dataset.m===m))}
+function rosaPA(j){
+  if(!j.pa||!j.pa.e.length)return '<div class="semfis">Sem atributos para esta posição.</div>';
+  const E=j.pa.e,n=E.length,W=500,Hh=320,cx=W/2,cy=Hh/2,R=104,r0=30,gap=0.035,NB=10,VAL=PAMODO==='val';
+  const pt=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];
+  const corN=p=>p==null?'#666666':p>=70?'#3dbf6b':p>=40?'#f0b429':'#e5534b';
+  const pc=e=>/%$/.test(e[0])?'%':'';
+  const vf=(e,x)=>x==null?'–':fmt(x,2)+pc(e);
+  const fr=(e,x)=>x==null||e[5]==null||e[6]==null?null:(e[6]>e[5]?Math.max(0,Math.min(1,(x-e[5])/(e[6]-e[5]))):.5);
+  const tip=e=>esc(`${e[0]}: ${vf(e,e[1])} · média da liga ${vf(e,e[3])} · menor ${vf(e,e[5])} · maior ${vf(e,e[6])} · percentil ${e[2]??'–'}`+(e[7]?' · indicador mais próximo do Wyscout para esse atributo':''));
+  const setor=(ri,ro,a0,a1)=>{const [ax,ay]=pt(ri,a0),[bx,by]=pt(ro,a0),[ex,ey]=pt(ro,a1),[dx,dy]=pt(ri,a1);return `M${ax},${ay} L${bx},${by} A${ro},${ro} 0 0 1 ${ex},${ey} L${dx},${dy} A${ri},${ri} 0 0 0 ${ax},${ay}Z`};
+  let g='',lab='';
+  E.forEach((e,i)=>{
+    const a0=-Math.PI/2+2*Math.PI*(i-.5)/n+gap,a1=-Math.PI/2+2*Math.PI*(i+.5)/n-gap,am=(a0+a1)/2,p=e[2];
+    const nivel=VAL?(fr(e,e[1])==null?null:100*fr(e,e[1])):p;     // 0–100: até onde os blocos enchem
+    const nmed=VAL?(fr(e,e[3])==null?null:100*fr(e,e[3])):e[4];   // onde fica a média
+    let cel='';
+    for(let b=0;b<NB;b++){
+      const ri=r0+(R-r0)*b/NB+1,ro=r0+(R-r0)*(b+1)/NB-1,cheio=nivel!=null&&nivel>=(b+1)*10,parte=nivel!=null&&!cheio&&nivel>b*10;
+      cel+=`<path d="${setor(ri,ro,a0,a1)}" fill="${cheio||parte?corN(p):C('--trilho')}" fill-opacity="${cheio?(.45+.55*(b+1)/NB).toFixed(2):parte?(.3*(nivel-b*10)/10+.15).toFixed(2):1}"/>`;
+    }
+    if(nmed!=null){const rm=r0+(R-r0)*nmed/100,[mx1,my1]=pt(rm,a0-gap*.6),[mx2,my2]=pt(rm,a1+gap*.6);
+      cel+=`<path d="M${mx1},${my1} A${rm},${rm} 0 0 1 ${mx2},${my2}" fill="none" stroke="${C('tx')}" stroke-width="2.2" stroke-dasharray="4 2.5"/>`}
+    g+=`<g><title>${tip(e)}</title>${cel}</g>`;
+    const ca=Math.cos(am),sa=Math.sin(am),[lx,ly]=pt(R+16,am),anc=ca>0.25?'start':ca<-0.25?'end':'middle';
+    const ls=quebra(e[0]),hl=16+ls.length*12+12,y0=ly+(sa>0.5?14:sa<-0.5?-hl+14:14-hl/2);
+    const grande=VAL?vf(e,e[1]):(p??'–'),pequeno=VAL?`média ${vf(e,e[3])} · pct ${p??'–'}`:`${vf(e,e[1])} · média ${vf(e,e[3])}`;
+    lab+=`<g><title>${tip(e)}</title><text x="${lx}" y="${y0}" text-anchor="${anc}" font-size="16" font-weight="800" fill="${corN(p)}">${grande}</text>`+
+      `<text x="${lx}" y="${y0+14}" text-anchor="${anc}" font-size="11.5" fill="#d0d0d0"${e[7]?' font-style="italic"':''}>${ls.map((l,k)=>`<tspan x="${lx}" dy="${k?12:0}">${esc(l)}</tspan>`).join('')}</text>`+
+      `<text x="${lx}" y="${y0+14+ls.length*12}" text-anchor="${anc}" font-size="10.5" fill="#999999">${esc(pequeno)}</text></g>`;
+  });
+  const vs=E.map(e=>e[2]).filter(v=>v!=null),med=vs.length?Math.round(vs.reduce((a,b)=>a+b,0)/vs.length):null;
+  g+=`<circle cx="${cx}" cy="${cy}" r="${r0-4}" fill="${C('panel')}" stroke="${C('line')}"/><text x="${cx}" y="${cy+3}" text-anchor="middle" font-size="20" font-weight="800" fill="${corN(med)}">${med??'–'}</text><text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="7" fill="#999999" letter-spacing=".04em">PCT MÉDIO</text>`;
+  const subs=E.some(e=>e[7]);
+  return `<div class="rosa"><svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="xMidYMid meet" font-family="Inter,sans-serif">${g}${lab}</svg></div>
+   <div class="rsub">${VAL?`Blocos = valor do jogador entre o menor e o maior da liga`:`Blocos = percentil (10 pontos cada)`} entre os ${j.ng} ${esc(j.pa.t)} da liga · <b style="color:#fff">- - -</b> média da liga · cor pelo percentil: <b style="color:#3dbf6b">70+</b> <b style="color:#f0b429">40–69</b> <b style="color:#e5534b">0–39</b>${subs?' · <i>itálico</i> = indicador aproximado':''}</div>`;
+}
+/* ===== Perfis de jogo — modelo próprio do departamento (docs/perfis_jogo_definicao.json, estudo_perfis_jogo.py) ===== */
+let PJD=null,PJSEL=null;
+const pjCor=p=>p==null?'#666666':p>=70?'#3dbf6b':p>=40?'#f0b429':'#e5534b';
+async function perfisDef(){if(!PJD)PJD=fetch('data/perfis.json').then(r=>r.json());return PJD}
+function pjChip(j){
+  if(!j.pj||!j.pj.p)return '';
+  const nt=j.pj.n[j.pj.p];
+  return `<div class="arq pjc" onclick="aba('perfil')" title="Perfis de jogo (modelo do departamento): em que estilo ele joga dentro da posição. Nota 0–100 = média ponderada dos percentis das métricas do perfil contra os pares da posição. Clique para ver o detalhe."><div><small>PERFIL DE JOGO</small><span class="t">${esc(j.pj.p)}</span></div><span class="lt" style="background:${pjCor(nt)}">${nt==null?'–':Math.round(nt)}</span>${j.pj.t?`<div class="ax2"><span>com traços de</span><b style="color:#fff;font-size:13px">${esc(j.pj.t)}</b></div>`:''}</div>`;
+}
+async function perfil(){
+  const j=F,pane=$('#pane');
+  if(!j.pj){pane.innerHTML='<div class="semfis">Sem perfil de jogo para este jogador (menos de 450 minutos no período ou posição sem perfis definidos).</div>';return}
+  const D=await perfisDef(),G=D.grupos.find(g=>g.posicoes_ranking.includes(j.g));
+  if(!G||TAB!=='perfil'){if(!G)pane.innerHTML='<div class="semfis">Posição sem perfis de jogo.</div>';return}
+  const gp=j.G.pj||{},med=gp.med||{};
+  if(!PJSEL||!G.perfis.some(p=>p.nome===PJSEL))PJSEL=j.pj.p;
+  const nota=n=>j.pj.n[n];
+  const ord=[...G.perfis].sort((a,b)=>(nota(b.nome)??-1)-(nota(a.nome)??-1));
+  const esq=ord.map(pf=>{const nt=nota(pf.nome);return `<button class="pjp ${pf.nome===PJSEL?'on':''}" data-pf="${esc(pf.nome)}"><div class="pjh"><b>${esc(pf.nome)}</b>${pf.nome===j.pj.p?'<span class="pjtag">principal</span>':pf.nome===j.pj.t?'<span class="pjtag t">traços</span>':''}<em style="color:${pjCor(nt)}">${nt==null?'<span style="font-size:11px;color:#999">sem dado físico</span>':Math.round(nt)}</em></div><div class="fzb"><i style="width:${nt||0}%;background:${pjCor(nt)}"></i></div><small>${esc(pf.descricao)}</small></button>`}).join('');
+  const pf=G.perfis.find(p=>p.nome===PJSEL),nt=nota(pf.nome),blocos=[...new Set(pf.metricas.map(m=>m.bloco))];
+  const pc=m=>/%$/.test(m.rotulo)?'%':'';
+  const linha=m=>{const v=(j.pj.v[m.chave]||[]),md=med[m.chave]||[],p=v[1];
+    return `<div class="pjm" title="${esc(m.rotulo)}: ${v[0]==null?'–':fmt(v[0],2)+pc(m)} · média dos pares ${md[0]==null?'–':fmt(md[0],2)+pc(m)} · percentil ${p??'–'}${m.menor_melhor?' · menor é melhor':''} · peso ${m.peso}">
+      <div class="l">${esc(m.rotulo)}${m.fonte==='SkillCorner'?'<span class="pjfis">Físico</span>':''}<i>${'●'.repeat(m.peso)}</i></div>
+      <div class="v">${v[0]==null?'–':fmt(v[0],2)+pc(m)}<small>média ${md[0]==null?'–':fmt(md[0],2)+pc(m)}</small></div>
+      <div class="pjbar"><i style="width:${p??0}%;background:${pjCor(p)}"></i>${md[1]!=null?`<b style="left:${m.menor_melhor?100-md[1]:md[1]}%" title="média dos pares"></b>`:''}</div>
+      <div class="p" style="color:${pjCor(p)}">${p??'–'}</div></div>`};
+  pane.innerHTML=`<div class="r-pj">
+   <div class="card"><h3>Perfis de ${esc(G.grupo.toLowerCase())} <small>nota 0–100 contra os pares</small></h3>${esq}</div>
+   <div class="card"><div class="pjtit">Quão bom ele é como <b>${esc(pf.nome)}</b> · nota <b style="color:${pjCor(nt)}">${nt==null?'–':Math.round(nt)}</b></div>
+     <div class="mut" style="font-size:12px">${esc(pf.descricao)} Percentil contra os ${gp.n??'–'} ${esc(j.g.toLowerCase())}s ${gp.gl?'de todas as ligas (a liga tem menos de 12)':'da liga'} com 450+ min · <b style="color:#fff">- -</b> média dos pares · ● peso na nota (3 essencial, 2 importante, 1 apoio)</div>
+     ${blocos.map(b=>`<div class="pjbl">${esc(b)}</div>${pf.metricas.filter(m=>m.bloco===b).map(linha).join('')}`).join('')}</div></div>`;
+  pane.onclick=e=>{const b=e.target.closest('[data-pf]');if(b){PJSEL=b.dataset.pf;perfil()}};
+}
+function resumo(){
+  const j=F,all=j.b.flatMap(b=>b[2]).filter(l=>l[3]!=null);
+  const top=[...all].sort((a,b)=>b[3]-a[3]).slice(0,3),low=[...all].sort((a,b)=>a[3]-b[3]).slice(0,3);
+  let fis=`<div class="semfis">Sem físico da SkillCorner nos últimos 12 meses.</div>`;
+  if(j.fis){
+    const ult=j.fj?j.fj.slice(-8):[],mxh=Math.max(...ult.map(x=>x[8]||0),j.fis[3][3]||0)||1;
+    fis=`<div class="fq">${FQ.map(i=>{const x=j.fis[i];const d=x[1]==='km/h'?1:0;return `<div title="${x[0]} (${FAIXA[x[0]]||''}): ${fmt(x[2],d)} ${x[1]} · mediana da posição na liga ${fmt(x[3],d)} ${x[1]} · ${PCTX(x[4])}"><span>${x[0].replace('Distância em alta intensidade','Alta intensidade').replace('Velocidade máxima','Vel. máxima')}</span><b class="${pcls(x[4])}">${x[4]??'–'}%</b><small>${fmt(x[2],d)} · liga ${fmt(x[3],d)}</small></div>`}).join('')}</div>
+    ${ult.length?`<div class="forma"><div class="mono mut sm">ALTA INTENSIDADE · ÚLTIMOS ${ult.length} JOGOS</div><div class="fbars">
+      <i class="fmed" style="bottom:${100*(j.fis[3][3]||0)/mxh}%" title="mediana da posição na liga"></i>
+      ${ult.map(x=>`<div title="${esc(x[1])} · ${dbr(x[0])} · ${x[3]} min · ${fmt(x[8],0)} m"><i style="height:${100*(x[8]||0)/mxh}%;opacity:${x[3]>=60?1:.35}"></i><span>${x[0].slice(8,10)}/${x[0].slice(5,7)}</span></div>`).join('')}</div></div>`:''}`;
+  }
+  $('#pane').innerHTML=`<div class="t1 r-res">
+  <div class="card c-bl"><h3>Percentil por bloco <small>contra os ${j.ng} ${esc(j.g.toLowerCase())}s da liga · 100% = o melhor</small></h3>
+    <div class="blocos" style="grid-template-columns:repeat(${j.b.length},1fr)">${j.b.map(b=>`<div class="bl"><div class="l">${b[0]}</div><div class="v ${pcls(b[1])}">${b[1]??'–'}%</div></div>`).join('')}</div></div>
+  <div class="card cfis"><h3>Físico <small>percentil na liga</small></h3>${fis}</div>
+  <div class="card cpa"><h3>Atributos da posição <span class="pamodo"><button data-m="pct" class="${PAMODO!=='val'?'on':''}" onclick="paModo('pct')">Percentil</button><button data-m="val" class="${PAMODO==='val'?'on':''}" onclick="paModo('val')">Valor real</button></span></h3><div id="rosaBox" style="display:contents">${rosaPA(j)}</div></div>
+  <div class="card cpos"><h3>Perfil de posição</h3>${campinho(j)}</div>
+  <div class="cfz2">${fortesCard(j,'ok','Pontos fortes',top)}${fortesCard(j,'bad','Pontos a melhorar',low)}</div>
+  </div>`;
+  encaixa();
+}
+/* tira o que não cabe inteiro (itens dos pontos fortes/fracos e a forma recente) em vez de cortar */
+function encaixa(){
+  document.querySelectorAll('.fz').forEach(c=>{let it=c.querySelectorAll('.fzr');for(let k=it.length-1;k>=2&&c.scrollHeight>c.clientHeight+1;k--){it[k].remove()}});
+  const cf=document.querySelector('.cfis');if(cf&&cf.scrollHeight>cf.clientHeight+1){const f=cf.querySelector('.forma');if(f)f.remove()}
+}
+function tecnico(){
+  const j=F,nb=j.b.length,linhasBloco=Math.max(3,Math.floor(((H()/(nb>3?2:1))-40)/42));
+  $('#pane').innerHTML=`<div class="t1 r-tec" style="grid-template-columns:repeat(${Math.min(nb,3)},1fr)">${j.b.map(b=>`<div class="card"><h3>${b[0]} <small class="${pcls(b[1])}" style="font-weight:800">${b[1]??'–'}%</small></h3>
+  ${b[2].slice(0,linhasBloco).map(l=>{const vs=j.G.dist[l[0]]||[];const mn=Math.min(...vs),mx=Math.max(...vs),p=v=>((v-mn)/(mx-mn||1)*100);
+   return `<div class="mrow"><span class="l">${esc(l[0])}${l[4]?' <span class="mut" title="quanto menor, melhor">↓</span>':''}</span><span class="v">${fmt(l[1],2)}</span><span class="p" style="background:${pbg(l[3])}">${l[3]??'–'}%</span>
+   <div class="mini"><div class="ln"></div>${vs.map(v=>`<i style="left:${p(v)}%"></i>`).join('')}${l[2]!=null?`<i class="av" style="left:${p(l[2])}%"></i>`:''}<i class="me" style="left:${p(l[1])}%"></i></div></div>`}).join('')}</div>`).join('')}</div>`;
+  document.querySelectorAll('.r-tec .card').forEach(c=>{let it=c.querySelectorAll('.mrow');for(let i=it.length-1;i>=2&&c.scrollHeight>c.clientHeight+1;i--){it[i].remove()}});
+}
+function fisico(){
+  const j=F;
+  const ce=COL.pk===j.pk&&COL.e&&COL.e.fis?COL.e:null;
+  if(!j.fj){ if(ce){ $('#pane').innerHTML=fisColadoHTML(ce,j); return; } $('#pane').innerHTML='<div class="semfis">Sem físico jogo a jogo da SkillCorner para este jogador nos últimos 12 meses.'+(LOCAL?' Use <b>✎ Colar físico/técnico</b> no topo para colar o CSV do SkillCorner.':'')+'</div>';return}
+  const k=FISK,fk=j.fis[k];
+  $('#pane').innerHTML=`<div class="t1 r-fis">
+  <div class="fx">${j.fis.map((x,i)=>`<div class="fk ${i===k?'on':''}" data-k="${i}" title="${esc(x[0]+': '+(FAIXA[x[0]]||'')+'. O % = '+PCTX(x[4])+'. Clique para ver jogo a jogo')}"><div class="l">${x[0]}</div><div class="fx-fa">${FAIXA[x[0]]||''}</div><div class="v">${fmt(x[2],x[1]==='km/h'?1:(x[2]>=100?0:1))} <small>${x[1]}</small> <span class="p ${pcls(x[4])}">${x[4]??'–'}%</span></div><div class="m">liga ${fmt(x[3],x[1]==='km/h'?1:(x[3]>=100?0:1))} · <span class="${pcls(x[4])}">${x[4]==null?'sem %':PCTX(x[4]).replace(' na liga','')}</span></div></div>`).join('')}</div>
+  <p class="fx-leg">O <b>%</b> é a colocação dele entre os jogadores da mesma posição na liga: <b>28%</b> quer dizer que ele faz mais que 28% deles (e menos que 72%). Verde 70% ou mais, amarelo 40 a 69%, vermelho abaixo de 40%. "liga" é a mediana da posição. Faixas de velocidade do SkillCorner.</p>
+  <div class="card cg"><h3>${fk[0]} jogo a jogo <small>${fk[1]} por 90 · barra clara = menos de 60 min · tracejado = mediana da posição na liga (${fk[6]} jogadores)</small></h3>
+  <div class="chartbox"><canvas id="cf"></canvas></div></div></div>`;
+  document.querySelectorAll('.fk').forEach(el=>el.onclick=()=>{FISK=+el.dataset.k;fisico()});
+  const js=j.fj,lab=js.map(x=>x[0].slice(8,10)+'/'+x[0].slice(5,7)),col=5+k;
+  charts.push(new Chart($('#cf'),{type:'bar',data:{labels:lab,datasets:[
+    {type:'line',data:js.map(()=>fk[3]),borderColor:'#888',borderDash:[6,5],pointRadius:0,borderWidth:2},
+    {data:js.map(x=>x[col]),backgroundColor:js.map(x=>x[3]>=60?C('acc'):C('acc',.3)),borderRadius:4}]},
+    options:{maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{filter:i=>i.datasetIndex===1,callbacks:{title:i=>`${js[i[0].dataIndex][1]} · ${lab[i[0].dataIndex]}`,afterLabel:i=>`${js[i.dataIndex][3]} min · ${js[i.dataIndex][2]}`}}},
+    scales:{y:{beginAtZero:fk[1]!=='km/h',grid:{color:C('grid')}},x:{grid:{display:false},ticks:{maxRotation:60,font:{size:10}}}}}}));
+}
+/* físico colado à mão (Portal Skillcorner/dados/colados.json): sem jogo a jogo, mostra os totais por 90 */
+const FIS_COL=[['distance_p90','Distância total','m'],['running_distance_p90','Distância em corrida','m'],['hsr_distance_p90','Distância em alta velocidade','m'],['hi_distance_p90','Distância em alta intensidade','m'],['sprint_count_p90','Sprints','nº'],['high_accel_p90','Acelerações fortes','nº'],['high_decel_p90','Frenagens fortes','nº'],['psv99','Velocidade máxima','km/h']];
+function fisColadoHTML(e,j){ const f=e.fis||{}, base=(j.fis||[]);
+  return `<div class="colado-av">Físico <b>colado à mão</b> em ${esc(e.fis_em||'')}${e.fis_jogos!=null?` · <b>${e.fis_jogos}</b> jogos`:''} (CSV do SkillCorner). Sem jogo a jogo: os números são a média por 90 do arquivo colado. Vale também no Ranking e na Análise Individual.</div>
+  <div class="fx">${FIS_COL.map(([k,rot,un])=>{ const v=f[k]; const b=base.find(x=>x[0]===rot); return `<div class="fk" title="${esc(rot+': '+(FAIXA[rot]||''))}"><div class="l">${rot}</div><div class="fx-fa">${FAIXA[rot]||''}</div><div class="v">${v==null?'–':fmt(v,un==='km/h'?1:(v>=100?0:1))} <small>${un}</small></div><div class="m">${b&&b[3]!=null?'liga '+fmt(b[3],un==='km/h'?1:(b[3]>=100?0:1)):'colado'}</div></div>`; }).join('')}</div>`; }
+function colLinhas(texto){ texto=String(texto||'').replace(/^\uFEFF/,'').trim(); if(!texto) return []; const l0=texto.split(/\r?\n/)[0]||'', cont=ch=>l0.split(ch).length-1;
+  const sep=cont('\t')>0&&cont('\t')>=cont(';')?'\t':(cont(';')>=cont(',')?';':','); const out=[]; let campo='',linha=[],q=false;
+  for(let i=0;i<texto.length;i++){ const c=texto[i]; if(q){ if(c==='"'&&texto[i+1]==='"'){campo+='"';i++;} else if(c==='"') q=false; else campo+=c; }
+    else if(c==='"') q=true; else if(c===sep){linha.push(campo);campo='';} else if(c==='\n'||c==='\r'){ if(c==='\r'&&texto[i+1]==='\n') i++; linha.push(campo); if(linha.some(x=>x!=='')) out.push(linha); linha=[]; campo=''; } else campo+=c; }
+  linha.push(campo); if(linha.some(x=>x!=='')) out.push(linha); return out; }
+async function colXlsx(arq){ if(!window.XLSX) await new Promise((ok,er)=>{ const sc=document.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; sc.onload=ok; sc.onerror=er; document.head.appendChild(sc); });
+  const wb=XLSX.read(await arq.arrayBuffer(),{type:'array'}); return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''}).filter(l=>l.some(x=>x!=='')).map(l=>l.map(x=>x==null?'':String(x))); }
+let CJ=null, CLID={fis:null,tec:null};
+function colarModal(){ let m=document.getElementById('rkcModal'); if(m) return m; m=document.createElement('div'); m.id='rkcModal';
+  m.style.cssText='display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto';
+  m.innerHTML=`<div style="width:min(720px,100%);background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:13px">
+   <div style="display:flex;align-items:center;justify-content:space-between"><b id="colTit" style="font-size:15px;color:var(--gold)">Físico e técnico</b><button class="bt" data-fx>×</button></div>
+   <p style="margin:6px 0;color:var(--mut)">O que for colado troca os números deste jogador no Ranking (painel e aba Físico), na Análise Individual (:5058/:5059) e aqui na ficha. A média e o melhor da liga continuam os da base; as notas do ranking não são recalculadas.</p>
+   <div class="cx"><b>🏃 Físico · SkillCorner</b> <span style="color:var(--mut)">(CSV do site: cabeçalho + a linha do jogador; ou o arquivo)</span><textarea id="colFis" rows="3"></textarea><input type="file" id="colFisA" accept=".csv,.xlsx,.xls,text/csv"><div id="colFisP" style="margin-top:6px;font-size:12px"></div></div>
+   <div class="cx"><b>📊 Técnico · Wyscout</b> <span style="color:var(--mut)">(export do jogador em .xlsx ou .csv; ou cole cabeçalho + linha)</span><textarea id="colTec" rows="2"></textarea><input type="file" id="colTecA" accept=".xlsx,.xls,.csv"><div id="colTecP" style="margin-top:6px;font-size:12px"></div></div>
+   <div id="colAtual" style="font-size:12px;color:var(--mut)"></div><div id="colMsg" style="font-size:12px;margin-top:6px"></div>
+   <div style="display:flex;gap:8px;align-items:center;margin-top:12px"><button class="bt" id="colTirar">Tirar os dados colados</button><span style="margin-left:auto"></span><button class="bt" data-fx>Cancelar</button><button class="bt pri" id="colSalvar">Salvar</button></div></div>`;
+  document.body.appendChild(m); m.addEventListener('click',e=>{ if(e.target===m||e.target.closest('[data-fx]')) m.style.display='none'; });
+  const ler=async(tipo,linhas,origem)=>{ const pv=document.getElementById(tipo==='fis'?'colFisP':'colTecP');
+    if(!linhas||linhas.length<2){ CLID[tipo]=null; pv.innerHTML='<span style="color:var(--bad)">precisa do cabeçalho + a linha do jogador</span>'; return; }
+    const r=await fetch('/api/colados/ler',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo,cab:linhas[0],linhas:linhas.slice(1),nome:CJ.n||''})}).then(x=>x.json()).catch(()=>({erro:'o Ranking (:5601) não respondeu'}));
+    if(r.erro){ CLID[tipo]=null; pv.innerHTML='<span style="color:var(--bad)">'+esc(r.erro)+'</span>'; return; }
+    CLID[tipo]=r; const lista=tipo==='fis'?(r.previa_rk||[]):(r.previa||[]), info=r[tipo+'_info']||{};
+    pv.innerHTML=`<div style="color:var(--ok)">✓ ${esc(origem)}: <b>${lista.length}</b> indicadores lidos${info.nome?' · linha de <b>'+esc(info.nome)+'</b>':''}</div>`; };
+  [['colFis','fis'],['colTec','tec']].forEach(([id,t])=>document.getElementById(id).addEventListener('input',e=>{ if(!e.target.value.trim()){ CLID[t]=null; return; } ler(t,colLinhas(e.target.value),'colado'); }));
+  [['colFisA','fis'],['colTecA','tec']].forEach(([id,t])=>document.getElementById(id).addEventListener('change',async e=>{ const a=e.target.files[0]; if(!a) return; try{ ler(t,/\.xlsx?$/i.test(a.name)?await colXlsx(a):colLinhas(await a.text()),a.name); }catch(err){ document.getElementById(t==='fis'?'colFisP':'colTecP').innerHTML='<span style="color:var(--bad)">não consegui ler o arquivo</span>'; } }));
+  document.getElementById('colSalvar').onclick=async()=>{ const msg=document.getElementById('colMsg'); if(!CLID.fis&&!CLID.tec){ msg.innerHTML='<span style="color:var(--bad)">Cole o físico ou envie o técnico.</span>'; return; }
+    const r=await fetch('/api/colados/salvar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pk:CJ.pk,fis:CLID.fis,tec:CLID.tec,nome:CJ.n,pos:CJ.g,team:CJ.c,league:CJ.liga})}).then(x=>x.json()).catch(()=>({erro:'o Ranking (:5601) não respondeu'}));
+    if(r.erro){ msg.innerHTML='<span style="color:var(--bad)">'+esc(r.erro)+'</span>'; return; }
+    m.style.display='none'; await carregaColado(CJ.pk); if(typeof TAB!=='undefined') aba(TAB); };
+  document.getElementById('colTirar').onclick=async()=>{ const b=document.getElementById('colTirar'); if(!b.dataset.c){ b.dataset.c=1; b.textContent='Confirmar: voltar aos números da base'; return; }
+    await fetch('/api/colados/remover',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chave:CJ.pk})}); m.style.display='none'; await carregaColado(CJ.pk); if(typeof TAB!=='undefined') aba(TAB); };
+  return m; }
+function colarAbrir(j){ CJ=j; CLID={fis:null,tec:null}; const m=colarModal();
+  ['colFis','colTec','colFisA','colTecA'].forEach(id=>document.getElementById(id).value=''); ['colFisP','colTecP','colMsg'].forEach(id=>document.getElementById(id).innerHTML='');
+  const b=document.getElementById('colTirar'); delete b.dataset.c; b.textContent='Tirar os dados colados';
+  document.getElementById('colTit').textContent='Físico e técnico · '+j.n; const e=COL.pk===j.pk?COL.e:null;
+  document.getElementById('colAtual').innerHTML=e&&(e.fis_em||e.tec_em)?'Hoje: '+[e.fis_em?'físico colado em <b>'+esc(e.fis_em)+'</b>':'físico da base',e.tec_em?'técnico colado em <b>'+esc(e.tec_em)+'</b>':'técnico da base'].join(' · ')+'.':'Hoje: números da base.';
+  b.style.display=e&&(e.fis_em||e.tec_em)?'':'none'; m.style.display='flex'; }
+function jogos(){
+  const j=F;
+  if(!j.fj){$('#pane').innerHTML='<div class="semfis">Sem jogos da SkillCorner para este jogador nos últimos 12 meses.</div>';return}
+  const n=Math.max(5,Math.floor((H()-96)/31)),js=[...j.fj].reverse().slice(0,n),temGi=j.fj.some(x=>x[13]);
+  const g=(x,i,d=0)=>x[13]&&x[13][i]!=null?fmt(x[13][i],d):'–';
+  $('#pane').innerHTML=`<div class="card tbl-scroll"><h3>Últimos ${js.length} jogos <small>SkillCorner · de ${j.fj.length} nos últimos 12 meses · físico por 90 min, ações de jogo no total do jogo</small></h3>
+  <table class="tj"><thead><tr><th>DATA</th><th>JOGO</th><th>MIN</th><th class="gf">DIST.</th><th class="gf">ALTA INT.</th><th class="gf">SPRINTS</th><th class="gf">VEL. MÁX</th>
+   ${temGi?'<th class="gi" title="corridas sem bola (recebidas)">CORRIDAS</th><th class="gi" title="passes certos / tentados">PASSES</th><th class="gi" title="% das posses em que manteve a bola">POSSE</th><th class="gi" title="pressões e disputas sem a bola (recuperações diretas)">S/ BOLA</th>':''}</tr></thead><tbody>
+  ${js.map(x=>`<tr title="${esc(x[2])} · ${esc(x[4])}"><td class="mono">${dbr(x[0])}</td><td class="tjg">${esc(x[1])} <span class="mut">· ${esc(x[2])}</span></td><td class="mono">${x[3]}</td>
+   <td><b>${fmt(x[5],0)}</b></td><td><b>${fmt(x[8],0)}</b></td><td><b>${fmt(x[9],1)}</b></td><td><b>${fmt(x[12],1)}</b></td>
+   ${temGi?(x[13]?`<td><b>${g(x,0)}</b> <span class="mut">(${g(x,1)})</span></td><td><b>${g(x,2)}</b><span class="mut">/${g(x,3)}</span></td><td><b>${g(x,4)}${x[13][4]!=null?'%':''}</b></td><td><b>${g(x,5)}</b> <span class="mut">(${g(x,6)})</span></td>`:'<td colspan="4" class="mut" style="text-align:center">sem métricas de jogo</td>'):''}</tr>`).join('')}
+  </tbody></table>${temGi?'<div class="note">Corridas, passes, posse e ações sem bola: SkillCorner Game Intelligence (contagem no jogo). Jogos sem métricas: a SkillCorner ainda não processou ou não libera para essa competição.</div>':''}</div>`;
+}
+async function comparar(){
+  const j=F;
+  if(!CMP){const L=await liga(j.liga),R=j.G.regua,i=R.findIndex(x=>x[0]===j.n&&x[1]===j.c);
+    for(const k of [i-1,i+1,i-2,i+2]){const viz=R[k];if(!viz)continue;
+      const pk=Object.keys(L.jogadores).find(q=>q!==j.pk&&L.jogadores[q].n===viz[0]&&L.jogadores[q].c===viz[1]);
+      if(pk){CMP=await jogador(pk).catch(()=>null);if(CMP)break}}}
+  const O=CMP;
+  $('#pane').innerHTML=`<div class="cmp-top"><div class="cmp-p">${fotoHTML(j,'cf')}<div><b>${esc(j.n)}</b><div class="mut">${esc(j.c)} · ${esc(j.liga)}</div>
+      <div class="cmp-pick mini"><input id="cq1" placeholder="Trocar jogador analisado…" autocomplete="off"><div class="sug" id="cs1"></div></div></div></div>
+    <div class="cmp-pick"><input id="cq" placeholder="Comparar com… (busque qualquer jogador)" autocomplete="off"><div class="sug" id="cs"></div></div>
+    ${O?`<div class="cmp-p r">${fotoHTML(O,'cf')}<div><b>${esc(O.n)}</b><div class="mut">${esc(O.c)} · ${esc(O.liga)}</div></div></div>`:'<div></div>'}</div><div id="cbody"></div>`;
+  ligarBusca($('#cq'),$('#cs'),async pk=>{CMP=await jogador(pk);comparar()});
+  ligarBusca($('#cq1'),$('#cs1'),pk=>{window._manterCmp=CMP;window._manterAba=true;TAB='comparar';go(pk)});
+  if(!O){$('#cbody').innerHTML='<div class="semfis">Escolha um jogador para comparar.</div>';return}
+  const mesma=O.g===j.g&&O.liga===j.liga;
+  const bl=j.b.map(b=>b[0]),pctFis=x=>x.fis?Math.round(x.fis.reduce((s,y)=>s+(y[4]||0),0)/x.fis.length):null;
+  const linhas=[...j.b.map(b=>{const o=(O.b||[]).find(y=>y[0]===b[0]);return [b[0],b[1],o?o[1]:null]}),['Físico',pctFis(j),pctFis(O)],['Overall',j.o,O.o]];
+  const lin=(r,ov)=>`<div class="cmp-row"><div class="a"><span class="n">${r[1]??'–'}${ov?'':'%'}</span><div class="bar"><i style="width:${Math.min(100,r[1]||0)}%"></i></div></div><div class="lb">${esc(r[0])}</div><div class="b"><span class="n">${r[2]??'–'}${ov?'':'%'}</span><div class="bar"><i style="width:${Math.min(100,r[2]||0)}%"></i></div></div></div>`;
+  $('#cbody').innerHTML=`<div class="t1 r-cmp">
+    <div class="card"><h3>Perfil por bloco <small>percentil na própria liga</small></h3><div class="chartbox cr"><canvas id="rd"></canvas></div>
+     <div class="legend"><span><i style="background:var(--gold)"></i>${esc(j.n)}</span><span><i style="background:var(--b2)"></i>${esc(O.n)}</span><span><i style="background:#777"></i>50% = mediana</span></div></div>
+    <div class="card"><h3>Lado a lado <small>percentil por bloco${mesma?'':' · cada um contra a própria liga e posição'}</small></h3>${linhas.map((r,i)=>lin(r,i===linhas.length-1)).join('')}
+</div>
+    ${j.G.disp&&mesma?`<div class="card"><h3>Estilo dentro da liga <small>cada ponto é um ${esc(j.g.toLowerCase())}</small></h3><div class="chartbox cr"><canvas id="sc"></canvas></div></div>`:''}
+  </div>`;
+  {const rc=$('.r-cmp'),tp=$('.cmp-top');if(rc&&innerWidth>980)rc.style.height=Math.max(220,$('#pane').clientHeight-tp.offsetHeight-10)+'px';}
+  const ds=(x,cor,bg)=>({label:x.n,data:[...bl.map(n=>{const b=(x.b||[]).find(y=>y[0]===n);return b?b[1]:null}),pctFis(x)],borderColor:cor,backgroundColor:bg,pointBackgroundColor:cor,borderWidth:2.5});
+  charts.push(new Chart($('#rd'),{type:'radar',data:{labels:[...bl,'Físico'],datasets:[{data:[...bl,0].map(()=>50),borderColor:'#777',borderDash:[5,5],pointRadius:0,fill:false,borderWidth:1.5},ds(j,C('acc'),C('acc',.18)),ds(O,C('tx'),C('tx',.14))]},
+    options:{maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{r:{min:0,max:100,ticks:{stepSize:25,backdropColor:'transparent',color:'#555'},grid:{color:C('grid')},angleLines:{color:C('grid')},pointLabels:{color:C('tx'),font:{family:"'Inter'",size:12,weight:'600'}}}}}}));
+  if($('#sc')){const P=j.G.disp.p,mx=P.reduce((s,p)=>s+p[2],0)/P.length,my=P.reduce((s,p)=>s+p[3],0)/P.length;
+    const quem=p=>p[0]===j.n&&p[1]===j.c?1:p[0]===O.n&&p[1]===O.c?2:0,cor=p=>[C('mut2'),C('acc'),C('tx')][quem(p)];
+    const xs=P.map(p=>p[2]),ys=P.map(p=>p[3]);
+    charts.push(new Chart($('#sc'),{type:'scatter',data:{datasets:[
+      {data:P.map(p=>({x:p[2],y:p[3],n:p[0],c:p[1]})),pointBackgroundColor:P.map(cor),pointRadius:P.map(p=>quem(p)?8:4),pointBorderColor:P.map(p=>quem(p)?'#fff':'transparent'),pointBorderWidth:2},
+      {type:'line',data:[{x:mx,y:Math.min(...ys)},{x:mx,y:Math.max(...ys)}],borderColor:'#555',borderDash:[4,4],pointRadius:0,borderWidth:1},
+      {type:'line',data:[{x:Math.min(...xs),y:my},{x:Math.max(...xs),y:my}],borderColor:'#555',borderDash:[4,4],pointRadius:0,borderWidth:1}]},
+      options:{maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{filter:i=>i.datasetIndex===0,callbacks:{label:i=>`${i.raw.n} (${i.raw.c}) · ${i.raw.x} · ${i.raw.y}`}}},
+      scales:{x:{title:{display:true,text:j.G.disp.x},grid:{color:C('grid')}},y:{title:{display:true,text:j.G.disp.y},grid:{color:C('grid')}}}},
+      plugins:[{id:'nomes',afterDatasetsDraw(c){const ctx=c.ctx,m=c.getDatasetMeta(0);ctx.save();ctx.font="600 12px 'Inter'";P.forEach((p,i)=>{if(quem(p)){const el=m.data[i];ctx.fillStyle=cor(p);ctx.fillText(p[0],el.x+10,el.y+4)}});ctx.restore()}}]}));}
+}
+
+/* ---------- rotas ---------- */
+function rota(){const pk=decodeURIComponent(location.hash.slice(1));if(pk)ficha(pk);else if(EMBED)fechar();else explorador();}
+window.addEventListener('hashchange',()=>{if(!window._manterAba)TAB='resumo';window._manterAba=false;rota()});rota();
+</script>
+</body>
+</html>
