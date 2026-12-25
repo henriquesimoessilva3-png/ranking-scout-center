@@ -1,0 +1,931 @@
+{
+  "overrides": [
+    {
+      "player": "Jadsom Silva",
+      "team": "Al Wahda",
+      "league": "Emirados",
+      "new_group": "Volante",
+      "old_group": "Medio",
+      "nota": "via web",
+      "data": "2026-07-06"
+    },
+    {
+      "player": "B. Mendy",
+      "team": "Sevilla",
+      "league": "Espanha A",
+      "new_group": "Volante",
+      "old_group": "Medio",
+      "nota": "via web",
+      "data": "2026-07-06"
+    },
+    {
+      "player": "Adriano Martins",
+      "team": "Atlético GO",
+      "league": "Brasil B",
+      "new_group": "Zagueiro - Direita",
+      "old_group": "Zagueiro - Esquerda",
+      "nota": "",
+      "data": "2026-07-06"
+    },
+    {
+      "player": "Ronald",
+      "team": "Fortaleza",
+      "league": "Brasil B",
+      "new_group": "Volante",
+      "old_group": "Zagueiro - Direita",
+      "nota": "",
+      "data": "2026-07-06"
+    },
+    {
+      "player": "Lucas Belezi",
+      "team": "Athletic Club",
+      "league": "Brasil B",
+      "new_group": "Zagueiro - Direita",
+      "old_group": "Zagueiro - Esquerda",
+      "nota": "",
+      "data": "2026-07-06"
+    },
+    {
+      "player": "Crystopher",
+      "team": "CRB",
+      "league": "Brasil B",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-07-06"
+    },
+    {
+      "player": "David",
+      "team": "Cuiabá",
+      "league": "Brasil B",
+      "new_group": "Meia",
+      "old_group": "Medio",
+      "nota": "",
+      "data": "2026-07-06"
+    },
+    {
+      "player": "Luiz Fernando",
+      "team": "Fortaleza",
+      "league": "Brasil B",
+      "new_group": "Extremo - Direita",
+      "old_group": "Meia",
+      "nota": "",
+      "data": "2026-07-06"
+    },
+    {
+      "player": "Vitinho",
+      "team": "Fortaleza",
+      "league": "Brasil B",
+      "new_group": "Extremo - Direita",
+      "old_group": "Meia",
+      "nota": "",
+      "data": "2026-07-06"
+    },
+    {
+      "player": "Élvis",
+      "team": "Ponte Preta",
+      "league": "Brasil B",
+      "new_group": "Meia",
+      "old_group": "Atacante",
+      "nota": "",
+      "data": "2026-07-06"
+    },
+    {
+      "player": "Hernandes",
+      "team": "Cuiabá",
+      "league": "Brasil B",
+      "new_group": "Extremo - Esquerda",
+      "old_group": "Atacante",
+      "nota": "",
+      "data": "2026-07-06"
+    },
+    {
+      "player": "Daniel Penha",
+      "team": "Avaí",
+      "league": "Brasil B",
+      "new_group": "Meia",
+      "old_group": "Atacante",
+      "nota": "",
+      "data": "2026-07-06"
+    },
+    {
+      "player": "M. Galarza",
+      "team": "Talleres Córdoba",
+      "league": "Argentina A",
+      "new_group": "Volante",
+      "old_group": "Medio",
+      "nota": "",
+      "data": "2026-07-07"
+    },
+    {
+      "player": "Lucas Lima",
+      "team": "Goiás",
+      "league": "Brasil B",
+      "new_group": "Meia",
+      "old_group": "Atacante",
+      "nota": "",
+      "data": "2026-07-09"
+    },
+    {
+      "player": "Lucas Beraldo",
+      "team": "PSG",
+      "league": "França A",
+      "new_group": "Lateral Esquerdo",
+      "old_group": "Zagueiro - Esquerda",
+      "nota": "",
+      "data": "2026-07-21"
+    },
+    {
+      "player": "Igor Silva",
+      "team": "Lorient",
+      "league": "França A",
+      "new_group": "Lateral Direito",
+      "old_group": "Zagueiro - Esquerda",
+      "nota": "",
+      "data": "2026-07-21"
+    },
+    {
+      "player": "N. Wunsch",
+      "team": "Defensor Sporting",
+      "league": "Uruguai",
+      "new_group": "Medio",
+      "old_group": "Meia",
+      "nota": "",
+      "data": "2026-07-21"
+    },
+    {
+      "player": "P. Dorgu",
+      "team": "Manchester United",
+      "league": "Inglaterra A",
+      "new_group": "Extremo - Esquerda",
+      "old_group": "Lateral Esquerdo",
+      "nota": "",
+      "data": "2026-07-22"
+    },
+    {
+      "player": "S. Tonali",
+      "team": "Newcastle United",
+      "league": "Inglaterra A",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-07-22"
+    },
+    {
+      "player": "R. Gravenberch",
+      "team": "Liverpool",
+      "league": "Inglaterra A",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-07-22"
+    },
+    {
+      "player": "Y. Tielemans",
+      "team": "Aston Villa",
+      "league": "Inglaterra A",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-07-22"
+    },
+    {
+      "player": "M. Ødegaard",
+      "team": "Arsenal",
+      "league": "Inglaterra A",
+      "new_group": "Meia",
+      "old_group": "Medio",
+      "nota": "",
+      "data": "2026-07-22"
+    },
+    {
+      "player": "Casemiro",
+      "team": "Manchester United",
+      "league": "Inglaterra A",
+      "new_group": "Volante",
+      "old_group": "Medio",
+      "nota": "",
+      "data": "2026-07-22"
+    },
+    {
+      "player": "P. Foden",
+      "team": "Manchester City",
+      "league": "Inglaterra A",
+      "new_group": "Extremo - Direita",
+      "old_group": "Medio",
+      "nota": "",
+      "data": "2026-07-22"
+    },
+    {
+      "player": "João Gomes",
+      "team": "Wolverhampton Wanderers",
+      "league": "Inglaterra A",
+      "new_group": "Volante",
+      "old_group": "Medio",
+      "nota": "",
+      "data": "2026-07-22"
+    },
+    {
+      "player": "E. Buendía",
+      "team": "Aston Villa",
+      "league": "Inglaterra A",
+      "new_group": "Meia",
+      "old_group": "Extremo - Esquerda",
+      "nota": "",
+      "data": "2026-07-22"
+    },
+    {
+      "player": "Eric",
+      "team": "Cuiabá",
+      "league": "Brasil B",
+      "new_group": "Lateral Esquerdo",
+      "old_group": "Zagueiro - Esquerda",
+      "nota": "",
+      "data": "2026-08-06"
+    },
+    {
+      "player": "N. Giménez",
+      "team": "Club Libertad",
+      "league": "Paraguai",
+      "new_group": "Lateral Esquerdo",
+      "old_group": "Zagueiro - Esquerda",
+      "nota": "",
+      "data": "2026-08-11"
+    },
+    {
+      "player": "Tiago Parente",
+      "team": "Benfica II",
+      "league": "Portugal B",
+      "new_group": "Lateral Esquerdo",
+      "old_group": "Zagueiro - Esquerda",
+      "nota": "",
+      "data": "2026-08-11"
+    },
+    {
+      "player": "N. Díaz",
+      "team": "Puebla",
+      "league": "Mexico",
+      "new_group": "Lateral Esquerdo",
+      "old_group": "Zagueiro - Esquerda",
+      "nota": "",
+      "data": "2026-08-11"
+    },
+    {
+      "player": "Mansur",
+      "team": "Atromitos",
+      "league": "Grecia",
+      "new_group": "Lateral Esquerdo",
+      "old_group": "Zagueiro - Esquerda",
+      "nota": "",
+      "data": "2026-08-11"
+    },
+    {
+      "player": "Otávio",
+      "team": "Al Qadisiyah",
+      "league": "Arabia Saudita A",
+      "new_group": "Meia",
+      "old_group": "Medio",
+      "nota": "",
+      "data": "2026-08-20"
+    },
+    {
+      "player": "Lucas Paquetà",
+      "team": "Flamengo",
+      "league": "Brasil A",
+      "new_group": "Medio",
+      "old_group": "Extremo - Direita",
+      "nota": "",
+      "data": "2026-08-20"
+    },
+    {
+      "player": "Breno Bidon",
+      "team": "Corinthians",
+      "league": "Brasil A",
+      "new_group": "Medio",
+      "old_group": "Extremo - Direita",
+      "nota": "",
+      "data": "2026-08-20"
+    },
+    {
+      "player": "J. Carrascal",
+      "team": "Flamengo",
+      "league": "Brasil A",
+      "new_group": "Meia",
+      "old_group": "Extremo - Direita",
+      "nota": "",
+      "data": "2026-08-20"
+    },
+    {
+      "player": "Adson",
+      "team": "Vasco da Gama",
+      "league": "Brasil A",
+      "new_group": "Extremo - Esquerda",
+      "old_group": "Extremo - Direita",
+      "nota": "",
+      "data": "2026-08-20"
+    },
+    {
+      "player": "Alexandro Bernabei",
+      "team": "Internacional",
+      "league": "Brasil A",
+      "new_group": "Lateral Esquerdo",
+      "old_group": "Extremo - Esquerda",
+      "nota": "",
+      "data": "2026-08-20"
+    },
+    {
+      "player": "J. Rojas",
+      "team": "Vasco da Gama",
+      "league": "Brasil A",
+      "new_group": "Meia",
+      "old_group": "Atacante",
+      "nota": "",
+      "data": "2026-08-20"
+    },
+    {
+      "player": "R. Sosa",
+      "team": "Palmeiras",
+      "league": "Brasil A",
+      "new_group": "Extremo - Esquerda",
+      "old_group": "Atacante",
+      "nota": "",
+      "data": "2026-08-29"
+    },
+    {
+      "player": "Jefferson Savarino",
+      "team": "Fluminense",
+      "league": "Brasil A",
+      "new_group": "Meia",
+      "old_group": "Extremo - Direita",
+      "nota": "",
+      "data": "2026-08-29"
+    },
+    {
+      "player": "Éverton Ribeiro",
+      "team": "Bahia",
+      "league": "Brasil A",
+      "new_group": "Meia",
+      "old_group": "Medio",
+      "nota": "",
+      "data": "2026-08-29"
+    },
+    {
+      "player": "Gerson",
+      "team": "Cruzeiro",
+      "league": "Brasil A",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-08-29"
+    },
+    {
+      "player": "A. Carrillo",
+      "team": "Corinthians",
+      "league": "Brasil A",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-08-29"
+    },
+    {
+      "player": "Matheus Henrique",
+      "team": "Cruzeiro",
+      "league": "Brasil A",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-08-29"
+    },
+    {
+      "player": "C. Medina",
+      "team": "Botafogo",
+      "league": "Brasil A",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-08-29"
+    },
+    {
+      "player": "Bruno Gomes",
+      "team": "Internacional",
+      "league": "Brasil A",
+      "new_group": "Lateral Direito",
+      "old_group": "Zagueiro - Direita",
+      "nota": "",
+      "data": "2026-08-29"
+    },
+    {
+      "player": "L. Esquivel",
+      "team": "Athletico Paranaense",
+      "league": "Brasil A",
+      "new_group": "Lateral Esquerdo",
+      "old_group": "Zagueiro - Esquerda",
+      "nota": "",
+      "data": "2026-08-29"
+    },
+    {
+      "player": "C. Júnior",
+      "team": "Al Shabab",
+      "league": "Arabia Saudita A",
+      "new_group": "Extremo - Direita",
+      "old_group": "Atacante",
+      "nota": "",
+      "data": "2026-08-29"
+    },
+    {
+      "player": "Vitor Bueno",
+      "team": "Remo",
+      "league": "Brasil A",
+      "new_group": "Meia",
+      "old_group": "Atacante",
+      "nota": "via web",
+      "data": "2026-08-31"
+    },
+    {
+      "player": "N. Okafor",
+      "team": "Leeds United",
+      "league": "Inglaterra A",
+      "new_group": "Extremo - Esquerda",
+      "old_group": "Atacante",
+      "nota": "",
+      "data": "2026-08-31"
+    },
+    {
+      "player": "Matheus Cunha",
+      "team": "Manchester United",
+      "league": "Inglaterra A",
+      "new_group": "Meia",
+      "old_group": "Extremo - Esquerda",
+      "nota": "via web",
+      "data": "2026-08-31"
+    },
+    {
+      "player": "Vitinho",
+      "team": "Internacional",
+      "league": "Brasil A",
+      "new_group": "Extremo - Direita",
+      "old_group": "Lateral Direito",
+      "nota": "",
+      "data": "2026-09-03"
+    },
+    {
+      "player": "Luiz Felipe",
+      "team": "Náutico",
+      "league": "Brasil B",
+      "new_group": "Lateral Direito",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-09-15"
+    },
+    {
+      "player": "Zé Vitor",
+      "team": "Vitória",
+      "league": "Brasil A",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-09-17"
+    },
+    {
+      "player": "Eduardo Person",
+      "team": "América Mineiro",
+      "league": "Brasil B",
+      "new_group": "Meia",
+      "old_group": "Medio",
+      "nota": "",
+      "data": "2026-09-18"
+    },
+    {
+      "player": "Boschilia",
+      "team": "Operário PR",
+      "league": "Brasil B",
+      "new_group": "Meia",
+      "old_group": "Medio",
+      "nota": "",
+      "data": "2026-09-18"
+    },
+    {
+      "player": "Gabriel Menino",
+      "team": "Santos",
+      "league": "Brasil A",
+      "new_group": "Lateral Direito",
+      "old_group": "Extremo - Direita",
+      "nota": "",
+      "data": "2026-09-18"
+    },
+    {
+      "player": "Marlon Freitas",
+      "team": "Palmeiras",
+      "league": "Brasil A",
+      "new_group": "Volante",
+      "old_group": "Medio",
+      "nota": "",
+      "data": "2026-09-18"
+    },
+    {
+      "player": "Thiago Mendes",
+      "team": "Vasco da Gama",
+      "league": "Brasil A",
+      "new_group": "Volante",
+      "old_group": "Medio",
+      "nota": "",
+      "data": "2026-09-18"
+    },
+    {
+      "player": "Luiz Gustavo",
+      "team": "Athletico Paranaense",
+      "league": "Brasil A",
+      "new_group": "Volante",
+      "old_group": "Medio",
+      "nota": "",
+      "data": "2026-09-18"
+    },
+    {
+      "player": "C. Oliva",
+      "team": "Santos",
+      "league": "Brasil A",
+      "new_group": "Volante",
+      "old_group": "Medio",
+      "nota": "",
+      "data": "2026-09-18"
+    },
+    {
+      "player": "Maycon",
+      "team": "Atlético Mineiro",
+      "league": "Brasil A",
+      "new_group": "Volante",
+      "old_group": "Medio",
+      "nota": "",
+      "data": "2026-09-18"
+    },
+    {
+      "player": "E. Vera",
+      "team": "Club Libertad",
+      "league": "Paraguai",
+      "new_group": "Extremo - Esquerda",
+      "old_group": "Atacante",
+      "nota": "",
+      "data": "2026-09-18"
+    },
+    {
+      "player": "F. Nicola",
+      "team": "Atlético Tucumán",
+      "league": "Argentina A",
+      "new_group": "Extremo - Esquerda",
+      "old_group": "Medio",
+      "nota": "",
+      "data": "2026-09-21"
+    },
+    {
+      "player": "J. Hopkins",
+      "team": "DC United",
+      "league": "EUA",
+      "new_group": "Volante",
+      "old_group": "Extremo - Direita",
+      "nota": "",
+      "data": "2026-09-30"
+    },
+    {
+      "player": "Huguinho",
+      "team": "Botafogo",
+      "league": "Brasil A",
+      "new_group": "Volante",
+      "old_group": "Medio",
+      "nota": "",
+      "data": "2026-10-02"
+    },
+    {
+      "player": "R. Guitane",
+      "team": "Estoril",
+      "league": "Portugal A",
+      "new_group": "Meia",
+      "old_group": "Atacante",
+      "nota": "",
+      "data": "2026-10-05"
+    },
+    {
+      "player": "Alan",
+      "team": "Moreirense",
+      "league": "Portugal A",
+      "new_group": "Meia",
+      "old_group": "Atacante",
+      "nota": "",
+      "data": "2026-10-05"
+    },
+    {
+      "player": "Rony Lopes",
+      "team": "Tondela",
+      "league": "Portugal A",
+      "new_group": "Meia",
+      "old_group": "Atacante",
+      "nota": "",
+      "data": "2026-10-05"
+    },
+    {
+      "player": "Miraíma",
+      "team": "São Bernardo FC",
+      "league": "Brasil B",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-10-26"
+    },
+    {
+      "player": "Juninho",
+      "team": "Grêmio Novorizontino",
+      "league": "Brasil B",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-10-26"
+    },
+    {
+      "player": "Patrick De Lucca",
+      "team": "CRB",
+      "league": "Brasil B",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-10-26"
+    },
+    {
+      "player": "Cristiano",
+      "team": "Atlético GO",
+      "league": "Brasil B",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-10-26"
+    },
+    {
+      "player": "Lourenço",
+      "team": "Goiás",
+      "league": "Brasil B",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-10-26"
+    },
+    {
+      "player": "Biel",
+      "team": "Sport Recife",
+      "league": "Brasil B",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-10-26"
+    },
+    {
+      "player": "Wenderson",
+      "team": "Náutico",
+      "league": "Brasil B",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-10-26"
+    },
+    {
+      "player": "Luís Oyama",
+      "team": "Grêmio Novorizontino",
+      "league": "Brasil B",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-10-26"
+    },
+    {
+      "player": "Joao Gabriel",
+      "team": "Ceará",
+      "league": "Brasil B",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-10-26"
+    },
+    {
+      "player": "Juninho",
+      "team": "Goiás",
+      "league": "Brasil B",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-10-26"
+    },
+    {
+      "player": "Pedro Castro",
+      "team": "CRB",
+      "league": "Brasil B",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-10-26"
+    },
+    {
+      "player": "Pierre",
+      "team": "Fortaleza",
+      "league": "Brasil B",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-10-26"
+    },
+    {
+      "player": "Raí",
+      "team": "Juventude",
+      "league": "Brasil B",
+      "new_group": "Meia",
+      "old_group": "Medio",
+      "nota": "",
+      "data": "2026-10-26"
+    },
+    {
+      "player": "Lucas Sasha",
+      "team": "Fortaleza",
+      "league": "Brasil B",
+      "new_group": "Volante",
+      "old_group": "Medio",
+      "nota": "",
+      "data": "2026-10-26"
+    },
+    {
+      "player": "Yago",
+      "team": "América Mineiro",
+      "league": "Brasil B",
+      "new_group": "Meia",
+      "old_group": "Medio",
+      "nota": "",
+      "data": "2026-10-26"
+    },
+    {
+      "player": "Ronald",
+      "team": "Criciúma",
+      "league": "Brasil B",
+      "new_group": "Volante",
+      "old_group": "Medio",
+      "nota": "",
+      "data": "2026-10-26"
+    },
+    {
+      "player": "Raul",
+      "team": "Cuiabá",
+      "league": "Brasil B",
+      "new_group": "Volante",
+      "old_group": "Medio",
+      "nota": "",
+      "data": "2026-10-26"
+    },
+    {
+      "player": "Enzo Lodovico",
+      "team": "Ceará",
+      "league": "Brasil B",
+      "new_group": "Lateral Direito",
+      "old_group": "Extremo - Direita",
+      "nota": "via web",
+      "data": "2026-10-26"
+    },
+    {
+      "player": "Max",
+      "team": "Athletic Club",
+      "league": "Brasil B",
+      "new_group": "Extremo - Direita",
+      "old_group": "Atacante",
+      "nota": "via web",
+      "data": "2026-10-26"
+    },
+    {
+      "player": "Paulo Vitor",
+      "team": "Avaí",
+      "league": "Brasil B",
+      "new_group": "Volante",
+      "old_group": "Medio",
+      "nota": "",
+      "data": "2026-11-08"
+    },
+    {
+      "player": "Alan",
+      "team": "Seoul E-Land",
+      "league": "Coreia B",
+      "new_group": "Meia",
+      "old_group": "Medio",
+      "nota": "",
+      "data": "2026-11-08"
+    },
+    {
+      "player": "Bernardo",
+      "team": "Brusque",
+      "league": "Brasil C",
+      "new_group": "Volante",
+      "old_group": "Medio",
+      "nota": "",
+      "data": "2026-11-11"
+    },
+    {
+      "player": "Claudinho",
+      "team": "Al Sadd",
+      "league": "Catar",
+      "new_group": "Meia",
+      "old_group": "Volante",
+      "nota": "via web",
+      "data": "2026-11-11"
+    },
+    {
+      "player": "Mateus Vital",
+      "team": "Shanghai Port",
+      "league": "China",
+      "new_group": "Meia",
+      "old_group": "Volante",
+      "nota": "via web",
+      "data": "2026-11-11"
+    },
+    {
+      "player": "Douglas Augusto",
+      "team": "Krasnodar",
+      "league": "Russia",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "via web",
+      "data": "2026-11-11"
+    },
+    {
+      "player": "Gabriel Sara",
+      "team": "Galatasaray",
+      "league": "Turquia",
+      "new_group": "Meia",
+      "old_group": "Volante",
+      "nota": "via web",
+      "data": "2026-11-11"
+    },
+    {
+      "player": "Léo Índio",
+      "team": "Náutico",
+      "league": "Brasil B",
+      "new_group": "Volante",
+      "old_group": "Zagueiro - Direita",
+      "nota": "",
+      "data": "2026-11-12"
+    },
+    {
+      "player": "Lucas Lima",
+      "team": "São Bernardo FC",
+      "league": "Brasil B",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-11-12"
+    },
+    {
+      "player": "G. Maroni",
+      "team": "Barracas Central",
+      "league": "Argentina A",
+      "new_group": "Meia",
+      "old_group": "Atacante",
+      "nota": "",
+      "data": "2026-11-21"
+    },
+    {
+      "player": "J. Carbonero",
+      "team": "Internacional",
+      "league": "Brasil A",
+      "new_group": "Extremo - Esquerda",
+      "old_group": "Atacante",
+      "nota": "via web",
+      "data": "2026-11-23"
+    },
+    {
+      "player": "Ian Luccas",
+      "team": "Athletic Club",
+      "league": "Brasil B",
+      "new_group": "Meia",
+      "old_group": "Atacante",
+      "nota": "",
+      "data": "2026-11-23"
+    },
+    {
+      "player": "J. Torres",
+      "team": "Tolima",
+      "league": "Colombia A",
+      "new_group": "Meia",
+      "old_group": "Atacante",
+      "nota": "",
+      "data": "2026-12-18"
+    },
+    {
+      "player": "David Braga",
+      "team": "Remo",
+      "league": "Brasil A",
+      "new_group": "Meia",
+      "old_group": "Extremo - Direita",
+      "nota": "",
+      "data": "2026-12-18"
+    },
+    {
+      "player": "Gabriel Bontempo",
+      "team": "Santos",
+      "league": "Brasil A",
+      "new_group": "Meia",
+      "old_group": "Extremo - Direita",
+      "nota": "",
+      "data": "2026-12-18"
+    }
+  ]
+}
