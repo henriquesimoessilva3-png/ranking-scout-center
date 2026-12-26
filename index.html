@@ -14,6 +14,23 @@
       S.setItem = function(k, v){ return s.call(this, P + k, v); };
       S.removeItem = function(k){ return r.call(this, P + k); };
       S.__rksc = 1;
+      /* 26/12/2026: no SITE a memória do navegador (5 MB) é dividida com os outros sites da conta e pode estar cheia: aí as estrelas
+         não ficavam guardadas. O que é do ranking passa a ir também para um banco próprio (IndexedDB "rksc"), que tem espaço à parte.
+         window.rkGuarda resolve quando o que estava no banco já foi lido. Não mexe em nada dos outros sites. */
+      if (!false) {
+        var mem = {}, sujo = {}, LS = window.localStorage, SS = window.sessionStorage, banco = null;
+        var abre = new Promise(function(ok, ruim){ try { var q = indexedDB.open('rksc', 1); q.onupgradeneeded = function(){ q.result.createObjectStore('g'); };
+          q.onsuccess = function(){ banco = q.result; ok(banco); }; q.onerror = q.onblocked = function(){ ruim(q.error); }; } catch (e) { ruim(e); } });
+        var poe = function(k, v){ abre.then(function(b){ var o = b.transaction('g', 'readwrite').objectStore('g'); if (v === null) o.delete(k); else o.put(v, k); }).catch(function(){}); };
+        S.getItem = function(k){ if (this === LS) { if (k in mem) return mem[k]; var v = g.call(LS, P + k); return v !== null ? v : g.call(SS, P + k); } return g.call(this, P + k); };
+        S.setItem = function(k, v){ if (this !== LS) return s.call(this, P + k, v);
+          v = String(v); mem[k] = v; sujo[k] = 1; poe(k, v);
+          try { s.call(LS, P + k, v); } catch (e) { try { r.call(LS, P + k); } catch (x) {} if (v.length < 2000) try { s.call(SS, P + k, v); } catch (x) {} } };
+        S.removeItem = function(k){ if (this !== LS) return r.call(this, P + k); mem[k] = null; sujo[k] = 1; poe(k, null); r.call(LS, P + k); r.call(SS, P + k); };
+        window.rkGuarda = Promise.race([ new Promise(function(ok){ setTimeout(ok, 2500); }), abre.then(function(b){ return new Promise(function(ok){
+          var c = b.transaction('g').objectStore('g').openCursor();
+          c.onsuccess = function(){ var x = c.result; if (!x) return ok(); if (!sujo[x.key]) mem[x.key] = x.value; x.continue(); }; c.onerror = function(){ ok(); }; }); }).catch(function(){}) ]);
+      }
     }
   } catch (e) {}
 
@@ -6926,14 +6943,14 @@ function toggleTheme() {
     csrc:r.contract_source||'', overall:(r.overall!=null?Number(r.overall).toFixed(1):''),
     rank:(r.rank!=null?r.rank:''), foot:r.Foot||'', country:r['Birth country']||'', bota:!!r.isClube }; }
   function _chave(){ return 'sel-'+RK_CLUBE.id+'-unica'; }
-  function _saveLocal(sc){ try{ localStorage.setItem(_chave(), JSON.stringify([..._todos.values()])); }catch(e){} }
+  function _saveLocal(sc){ if(!_leu) return; try{ localStorage.setItem(_chave(), JSON.stringify([..._todos.values()])); }catch(e){} }
   let _leu=false;
   function _load(sc){ if(_leu) return; _leu=true; try{ const novo=localStorage.getItem(_chave());
     if(novo!=null){ (JSON.parse(novo)||[]).forEach(o=>{ if(o&&o.pk!=null) _junta(o,'ranking'); }); return; }
     SCOPES.forEach(function(s){ (JSON.parse(localStorage.getItem('sel-'+RK_CLUBE.id+'-'+s)||'[]')||[]).forEach(o=>{ if(o&&o.pk!=null) _junta(o,s); }); }); if(_todos.size) _saveLocal(); }catch(e){} }
   // chegou o de-para: refaz a lista com a chave certa (junta quem estava duas vezes) e repinta
   function _aplicaAlias(a){ if(!a||!a.pk) return; _load(); if(!_todos.size){ _alias={fl:a.fl||{},pk:a.pk||{},fb:a.fb||{}}; return; } _alias={fl:a.fl||{},pk:a.pk||{},fb:a.fb||{}}; const v=[..._todos.values()]; Map.prototype.clear.call(_todos); v.forEach(o=>_junta(o,'ranking')); _saveLocal(); refreshStars(); _renderChips(); SCOPES.forEach(s=>{ if(_view[s]) _rerender(s); }); }
-  fetch('/api/selecionados_alias').then(r=>r.ok?r.json():Promise.reject()).catch(()=>fetch('data/selecionados_alias.json').then(r=>r.ok?r.json():null)).then(a=>setTimeout(()=>_aplicaAlias(a),0)).catch(()=>{});
+  fetch('/api/selecionados_alias').then(r=>r.ok?r.json():Promise.reject()).catch(()=>fetch('data/selecionados_alias.json').then(r=>r.ok?r.json():null)).then(a=>(window.rkGuarda||Promise.resolve()).then(()=>setTimeout(()=>_aplicaAlias(a),0))).catch(()=>{});
   function _save(sc){ _saveLocal(sc); _fbWrite(sc); }
   function _count(){ document.querySelectorAll('.sel-chip-wrap').forEach(w=>{}); }
   function _escA(s){ return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
@@ -7082,7 +7099,7 @@ function toggleTheme() {
     try{ const a=JSON.parse(e.newValue)||[]; Map.prototype.clear.call(_todos); a.forEach(o=>{ if(o&&o.pk!=null) _junta(o,'ranking'); }); }catch(x){ return; }
     refreshStars(); _renderChips(); SCOPES.forEach(x=>{ if(_view[x]) _rerender(x); });
   });
-  window.selInit=function(){ SCOPES.forEach(_load); _renderChips(); _fbInit(); };
+  window.selInit=function(){ (window.rkGuarda||Promise.resolve()).then(function(){ SCOPES.forEach(_load); refreshStars(); _renderChips(); _fbInit(); }); };   // no site espera o banco do navegador (rk_base.py)
   window.selCsv=function(sc){ const arr=window.selList(sc); if(!arr.length){ alert('Nenhum selecionado nesta aba.'); return; }
     const cols=['player','team','league','pos','age','height','value','contract','csrc','overall','rank','foot','country'];
     const head=['Jogador','Time','Liga','Posicao','Idade','Altura','ValorMercado','Contrato','Fonte','Overall','RankLigaPos','Pe','Pais'];
