@@ -1294,6 +1294,7 @@
   .fis-bolt { display: inline-flex; vertical-align: middle; width: 11px; height: 11px;
     margin: 0 1px; }
   .fis-bolt svg { width: 100%; height: 100%; }
+  .fis-bolt.fis-vazio { visibility: hidden; }
   .fis-sup { color: #37c95f; }
   .fis-sim { color: #e6b41e; }
   .fis-bax { color: #e0544f; }
@@ -1534,7 +1535,23 @@
   /* === Selecionados por aba (estrela + chip) === */
   .sel-star { cursor:pointer; color:var(--rk-muted); opacity:.5; margin-right:7px; font-size:18px; line-height:1; vertical-align:middle; transition:color .12s,opacity .12s,transform .12s; user-select:none; display:inline-block; }
   .sel-star:hover { opacity:1; color:var(--rk-gold); transform:scale(1.18); }
+  .cg-add { cursor:pointer; color:var(--rk-muted); opacity:.55; margin-right:5px; display:inline-flex; vertical-align:middle; transition:color .12s, opacity .12s; }
+  .cg-add:hover { opacity:1; color:#2563eb; } .cg-add.on { opacity:1; }
+  .subrank-row .cg-add { margin-right:1px; }
   .sel-star.on { color:var(--rk-gold); opacity:1; }
+  .selt-topo { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+  .selt-topo h2 { margin:0; font-size:18px; flex:none; } .selt-info { color:var(--rk-muted); font-size:12px; white-space:nowrap; flex:none; }
+  .selt-topo input, .selt-topo select, .selt-topo button { height:32px; padding:0 8px; border-radius:8px; border:1px solid var(--rk-border); background:var(--rk-card, transparent); color:inherit; font:inherit; font-size:12.5px; min-width:0; box-sizing:border-box; }
+  .selt-topo > input, .selt-topo > select { flex:1 1 0; width:0; } .selt-topo button { flex:none; cursor:pointer; }
+  .selt-id { display:inline-flex; align-items:center; gap:4px; flex:none; font-size:12px; color:var(--rk-muted); } .selt-id input { width:52px; padding:0 5px; }
+  @media (max-width:820px) { .selt-topo { flex-wrap:wrap; } .selt-topo > input, .selt-topo > select { flex:1 1 140px; } }
+  .selt-tab th[data-ord] { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:pointer; user-select:none; } .selt-tab th[data-ord]:hover, .selt-tab th.ord { color:var(--rk-gold); }
+  .selt-tab { width:100%; border-collapse:collapse; font-size:13px; table-layout:fixed; }
+  .selt-tab th { text-align:left; font-size:10px; letter-spacing:.5px; text-transform:uppercase; color:var(--rk-muted); padding:6px 8px; border-bottom:1px solid var(--rk-border, #ccc); }
+  .selt-tab td { padding:6px 8px; border-bottom:1px solid var(--rk-border, #e5e5e5); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .selt-tab td.n, .selt-tab th.n { text-align:right; font-variant-numeric:tabular-nums; }
+  .selt-nome { cursor:pointer; font-weight:700; } .selt-nome:hover { text-decoration:underline; }
+  .selt-aba { display:inline-block; font-size:10px; padding:1px 6px; border-radius:9px; border:1px solid var(--rk-border, #ccc); color:var(--rk-muted); margin-right:3px; }
   .subrank-row .sel-star { font-size:16px; margin-right:4px; }
   .sel-chip-wrap { display:inline-flex; align-items:center; gap:8px; vertical-align:middle; }
   .sel-chip { background:transparent; border:1px solid var(--rk-border); color:var(--rk-muted); border-radius:14px; padding:4px 13px; font-size:11px; cursor:pointer; font-family:var(--font-head); letter-spacing:.5px; white-space:nowrap; transition:all .12s; }
@@ -1750,8 +1767,17 @@
   }
   /* nome (rank + link + idade) num item flex que trunca com reticencias */
   .subrank-row .sr-pname {
-    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;
+    overflow: hidden; min-width: 0; flex: 1 1 0; line-height: 1.2; padding: 1px 0;
   }
+  /* uma linha so: o que nao cabe (time, idade) cai para a 2a linha, que fica escondida; o nome fica inteiro */
+  .subrank-row .sr-l1 { display: flex; flex-wrap: wrap; align-items: center; column-gap: 4px; height: 17px; line-height: 17px; overflow: hidden; white-space: nowrap; font-size: 11px; }
+  .subrank-row .sr-n0 { flex: 0 1 auto; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .subrank-row .sr-n0 a, .subrank-row .sr-n0 span { display: inline !important; max-width: none !important; }
+  .subrank-row .sr-pos { font-style: normal; font-size: 8.5px; opacity: .5; margin-right: 2px; }
+  .subrank-row .sr-n2 { flex: none; font-size: 9.5px; font-weight: 400; color: var(--rk-muted); }
+  .subrank-row .sel-star { margin-right: 2px; } .subrank-row .sr-contract-mark { margin-right: 3px; }
+  .subrank-row .pe-toggle { margin-right: 2px !important; }
+  html.sc-menu-hub .sidebar { display: none !important; } html.sc-menu-hub .layout { grid-template-columns: minmax(0,1fr) !important; }
   /* so o nome encolhe/trunca; estrela, bolinha, raio, +, badges ficam inteiros */
   .subrank-row .sr-name > :not(.sr-pname) { flex-shrink: 0; }
   .subrank-row .sr-name.bota { color: var(--rk-gold); }
@@ -1784,9 +1810,9 @@
   .subrank-row.sr-leader.lr-passacc   { background: rgba(200,70,90,.18); }
 
   /* Highlight cross-panel ao clicar no jogador */
-  .subrank-row.sl-hl-main   { border-left: 3px solid var(--sl-main); background: rgba(255,209,102,.06); }
-  .subrank-row.sl-hl-backup { border-left: 3px solid var(--sl-backup); background: rgba(79,163,232,.06); }
-  .subrank-row.sl-hl-youth  { border-left: 3px solid var(--sl-youth); background: rgba(86,209,122,.06); }
+  .subrank-row.sl-hl-main   { box-shadow: inset 3px 0 0 var(--sl-main); background: rgba(255,209,102,.06); }
+  .subrank-row.sl-hl-backup { box-shadow: inset 3px 0 0 var(--sl-backup); background: rgba(79,163,232,.06); }
+  .subrank-row.sl-hl-youth  { box-shadow: inset 3px 0 0 var(--sl-youth); background: rgba(86,209,122,.06); }
   .subrank-row.sr-cross-hl { background: rgba(255,255,255,.06); font-weight: 600; }
   .subrank-row.sr-selected {
     background: rgba(245,197,24,.18) !important;
@@ -2255,6 +2281,47 @@ html.sc-so-contratos .layout{grid-template-columns:minmax(0,1fr)!important}
 #s-escalacao .esc-pchip{padding:3px 6px!important;font-size:9px!important}
 }
 
+/* ── 26/12/2026 (10h20, Henrique): "o foco maior tem que ser na lista". Topo do Ranking mais baixo e só a lista rola ── */
+/* a grade ocupa exatamente o que sobra da tela; antes tinha altura mínima de 400 px e a página inteira descia um pouco */
+:is(#s-ranking,#s-goleiros).active > :is(#subrankView,#subrankViewGK):not([style*="none"]):not(.has-pe-expand){display:flex!important;flex-direction:column;flex:1 1 0;min-height:210px}
+:is(#s-ranking,#s-goleiros).active > :is(#subrankView,#subrankViewGK):not(.has-pe-expand) .subrank-grid{height:auto;min-height:0;flex:1 1 0}
+:is(#s-ranking,#s-goleiros) .subrank-grid{margin-top:3px}
+:is(#subrankView,#subrankViewGK) > :empty{margin:0!important}
+.subrank-body{overscroll-behavior:contain}
+.subrank-header{padding:4px 6px!important;line-height:16px}
+.subrank-row{padding-top:2px!important;padding-bottom:2px!important}
+#s-ranking .rank-sticky-header{padding-bottom:0!important}
+#s-ranking .section-title{margin-bottom:2px!important}
+/* Todos/BR/SA/Demais sobem para a linha do rótulo; os dois botões do exterior usam a altura do campo inteiro */
+#s-ranking .filter-row-1{grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) 92px minmax(0,1.1fr) minmax(0,.9fr) minmax(0,.9fr) minmax(0,1fr)!important}
+#s-ranking .filter-row-1 .field{position:relative}
+#s-ranking .filter-row-1 .field > label{height:14px;line-height:14px!important}
+#s-ranking #rkLeagueTabs,#s-ranking #rkRegionTabs{position:absolute;top:0;right:0;left:36px;height:14px;margin:0!important}
+#s-ranking .region-tabs-grid button{padding:0!important;height:13px;line-height:11px!important}
+#s-ranking .field:has(#rkExteriorBtns) > label{display:none!important}
+#s-ranking #rkExteriorBtns{gap:3px}
+#s-ranking #rkExteriorBtns button{height:19px;padding:0 2px!important;font-size:9px!important;letter-spacing:0!important;white-space:nowrap}
+/* mínimo · nome · máximo numa linha só */
+#s-ranking .range-field{position:relative}
+#s-ranking .range-field label{position:absolute;top:0;left:0;right:0;text-align:center;height:12px;line-height:12px!important;pointer-events:none;padding:0 30px}
+#s-ranking .range-field .range-vals{line-height:12px!important;margin-bottom:0!important}
+#s-ranking #fpBar{min-width:0}
+/* campinho sem a linha de baixo: o nome da posição volta para dentro dele */
+#s-ranking .pitch-wrap{height:100px!important;margin-bottom:0!important}
+#s-ranking .pitch-pos-name{top:auto!important;bottom:2px!important;left:33%!important;right:36%!important;font-size:7.5px!important;overflow:hidden;text-overflow:ellipsis}
+/* legenda do contrato na linha dos perfis, à direita */
+#s-ranking #fpBar #subrankSlBar{position:static;width:auto!important;max-width:none!important;height:auto!important;margin:0 0 0 auto!important;padding:0!important;flex:0 0 auto;gap:2px!important}
+#s-ranking #fpBar #subrankSlBar.sem-listas .subrank-sl-btn{display:none!important}
+#s-ranking #fpBar #subrankSlBar button{height:20px!important;padding:0 3px!important}
+#s-ranking #fpBar #subrankSlBar .sl-tx{display:none}
+#s-ranking #fpBar #subrankSlBar > span{height:auto!important;border-left:0!important;margin-left:6px!important;padding-left:0!important}
+#s-ranking .filter-layout,#s-ranking .filter-layout:has(#subrankSlBar:not([style*="none"])){margin-bottom:2px!important}
+@media (max-width:1040px){#s-ranking #fpBar #subrankSlBar > span > span:first-child{display:none}}
+#s-ranking .pitch-pos-name{display:none!important}   /* a zona acesa já diz a posição; o nome cortava por cima do LAT-D */
+.subrank-header{height:24px;box-sizing:border-box}
+#s-ranking #fpBar{align-items:center!important}
+#s-ranking #fpBar #indFiltFold{display:inline-flex;align-items:center;line-height:1!important;box-sizing:border-box}
+
 </style>
 </head>
 <body>
@@ -2314,6 +2381,9 @@ html.sc-so-contratos .layout{grid-template-columns:minmax(0,1fr)!important}
     <div class="nav-section">Inteligencia</div>
     <div class="nav-item" data-section="destaques" onclick="nav(this)">
       <span class="nav-num">03</span> Destaques
+    </div>
+    <div class="nav-item" data-section="selecionados" onclick="nav(this)">
+      <span class="nav-num">&#9733;</span> Selecionados
     </div>
     <div class="nav-item" data-section="contratos" onclick="nav(this)" style="border-left:3px solid #e05a5a">
       <span class="nav-num" style="color:#e05a5a">FC</span> Fim de Contrato
@@ -2445,8 +2515,8 @@ html.sc-so-contratos .layout{grid-template-columns:minmax(0,1fr)!important}
               <div class="field" style="margin-bottom:0">
                 <label>No Exterior</label>
                 <div class="exterior-stack" id="rkExteriorBtns">
-                  <button class="ext-br" onclick="rkSetExteriorRanking('br_ext')" title="Brasileiros no Exterior: pais Brazil + ligas nao-brasileiras">Brasileiros</button>
-                  <button class="ext-sa" onclick="rkSetExteriorRanking('sa_ext')" title="Sul-americanos no Exterior: paises SA (sem Brasil) + ligas nao-SA">Sul-americanos</button>
+                  <button class="ext-br" onclick="rkSetExteriorRanking('br_ext')" title="Brasileiros no Exterior: pais Brazil + ligas nao-brasileiras">BR no exterior</button>
+                  <button class="ext-sa" onclick="rkSetExteriorRanking('sa_ext')" title="Sul-americanos no Exterior: paises SA (sem Brasil) + ligas nao-SA">SA no exterior</button>
                 </div>
               </div>
               <div class="field" style="margin-bottom:0">
@@ -3130,6 +3200,19 @@ html.sc-so-contratos .layout{grid-template-columns:minmax(0,1fr)!important}
         <a id="cpfullOpen" href="comparativo/index.html" target="_blank" onclick="this.href=_refUrl((document.getElementById('cpfullFrame')||{dataset:{}}).dataset.src || this.href)" style="margin-left:auto;font-size:11px;color:#ffd166;text-decoration:none">abrir em nova aba ↗</a>
       </div>
       <iframe id="cpfullFrame" data-src="comparativo/index.html" style="width:100%;height:calc(100vh - 150px);border:1px solid rgba(255,209,102,.35);border-radius:8px;background:#101418"></iframe>
+    </section>
+
+    <!-- ====== SELECIONADOS (26/12/26): todas as estrelas, de todas as abas, num lugar so ====== -->
+    <section class="section" id="s-selecionados">
+      <div class="selt-topo"><h2>Selecionados</h2><span id="seltInfo" class="selt-info"></span>
+        <input id="seltBusca" type="search" placeholder="Nome ou time" oninput="selTodosRender()">
+        <select id="seltPos" title="Posição" onchange="selTodosRender()"></select>
+        <select id="seltNac" title="Nacionalidade" onchange="selTodosRender()"></select>
+        <select id="seltLiga" title="Liga" onchange="selTodosRender()"></select>
+        <span class="selt-id">idade <input id="seltId1" type="number" min="14" max="50" placeholder="de" oninput="selTodosRender()"><input id="seltId2" type="number" min="14" max="50" placeholder="até" oninput="selTodosRender()"></span>
+        <select id="seltAba" title="Aba em que foi marcado" onchange="selTodosRender()"></select>
+        <button type="button" id="seltLimpa" onclick="selTodosLimpa()">Limpar</button></div>
+      <div id="seltCorpo"></div>
     </section>
 
     <!-- ====== 03. DESTAQUES ====== -->
@@ -4271,6 +4354,7 @@ function nav(el) {
   el.classList.add('active');
   document.getElementById('s-' + el.dataset.section).classList.add('active');
   if (el.dataset.section === 'destaques') destInit();
+  if (el.dataset.section === 'selecionados') selTodosRender();
   if (el.dataset.section === 'alerta') alertInit();
   if (el.dataset.section === 'sugestao') sugestaoInit();
   if (el.dataset.section === 'footlink') footlinkInit();
@@ -4303,6 +4387,7 @@ function nav(el) {
   if (el.dataset.section === 'arqg') arqgInit();
   if (el.dataset.section === 'mapaperfis') mpfInit();
   ctPinta(el.dataset.section);
+  if (typeof mhManda === 'function' && window.parent !== window) mhManda();
 }
 
 // ===== Contratos: 4 telas com sub-abas (25/12/26) =====
@@ -4310,6 +4395,9 @@ const CT_ABAS = [['contratos', 'Fim de Contrato'], ['contratospro', 'Fim de Cont
 const CT_LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !/^\/site/.test(location.pathname);   // no site nao ha o PRO
 const CT_SO = new URLSearchParams(location.search).get('so') === 'contratos';   // aberto pelo modulo Contratos do hub
 if (CT_SO) document.documentElement.classList.add('sc-so-contratos');
+// 26/12/26: ?so=selecionados abre so a lista de selecionados (item "Jogadores selecionados" do Radar, no hub)
+const SEL_SO = new URLSearchParams(location.search).get('so') === 'selecionados';
+if (SEL_SO) { document.documentElement.classList.add('sc-so-contratos'); window.addEventListener('load', function(){ const n = document.querySelector('.nav-item[data-section="selecionados"]'); if (n) nav(n); let v = 0; const t = setInterval(function(){ if (window.selTodosRender) window.selTodosRender(); if (++v >= 6) clearInterval(t); }, 1000); }); }
 function ctAbre(sec) { const n = document.querySelector('.nav-item[data-section="' + sec + '"]'); if (n) nav(n); }
 function ctPinta(sec) {
   const b = document.getElementById('ctAbas'), on = CT_ABAS.some(a => a[0] === sec), um = document.querySelector('.ct-um');
@@ -4323,6 +4411,30 @@ function ctPinta(sec) {
     try { if (window.parent !== window) window.parent.postMessage({ scoutcenter: 'sub', aba: sec }, '*'); } catch (e) {}
   }
 }
+// ===== 26/12/26 (Henrique): "mata a coluna do meio": dentro do hub, este menu vai para o menu lateral do Scout Center, embaixo de Ranking.
+// A pagina manda os itens (tirados do proprio menu) e so esconde a coluna quando o hub responde; o clique la volta para ca (nav).
+const MH_NOME = {Visualizacao:'Visualização', Inteligencia:'Inteligência', Referencia:'Referência', Operacao:'Operação', Fisico:'Físico', 'Ranking Fisico':'Ranking Físico', 'Similares Fisicos':'Similares Físicos', Sugestao:'Sugestão', Historico:'Histórico', Prodigios:'Prodígios', 'Refs Fisico':'Referências físicas', Dossie:'Dossiê', 'Contratos — Laboratorio':'Contratos (laboratório)'};
+function mhItens() { return [...document.querySelectorAll('.sidebar .nav-item')]; }
+function mhManda() {
+  if (window.parent === window || SEL_SO || CT_SO) return;
+  const g = []; let i = -1;
+  document.querySelectorAll('.sidebar .nav-section, .sidebar .nav-item').forEach(function (el) {
+    const t = function (x) { x = x.replace(/\s+/g, ' ').trim(); return MH_NOME[x] || x; };
+    if (el.classList.contains('nav-section')) { g.push({ nome: t(el.textContent), itens: [] }); return; }
+    i++; const s = el.dataset.section;
+    if (!g.length || el.classList.contains('ct-um') || ['contratos', 'contratospro', 'footlink', 'mercadodepases', 'selecionados'].indexOf(s) >= 0) return;   // estes ja tem lugar proprio no hub
+    const c = el.cloneNode(true); c.querySelectorAll('.nav-num').forEach(function (n) { n.remove(); });
+    g[g.length - 1].itens.push({ i: i, nome: t(c.textContent) });
+  });
+  const at = mhItens().findIndex(function (n) { return n.classList.contains('active'); });
+  window.parent.postMessage({ scoutcenter: 'menu-ranking', grupos: g.filter(function (x) { return x.itens.length; }), ativo: at }, '*');
+}
+window.addEventListener('message', function (ev) {
+  const d = ev.data; if (!d || !/^http:\/\/(localhost|127\.0\.0\.1):5600$/.test(ev.origin)) return;
+  if (d.scoutcenter === 'menu-ok') document.documentElement.classList.add('sc-menu-hub');
+  if (d.scoutcenter === 'secao') { const n = mhItens()[d.i]; if (n) nav(n); }
+});
+window.addEventListener('load', mhManda);
 window.addEventListener('hashchange', () => {
   const s = location.hash.slice(1), n = CT_ABAS.some(a => a[0] === s) && document.querySelector('.nav-item[data-section="' + s + '"]');
   if (n && !n.classList.contains('active')) nav(n);
@@ -6798,18 +6910,34 @@ function toggleTheme() {
   const _resolvers={};  // scope -> fn(key)->record  (p/ scopes fora de _allData, ex FC2)
   const _view={};    // scope -> bool (mostrando so selecionados)
   let _db=null;      // Firestore (null = so localStorage)
-  function _map(sc){ if(!_store[sc]) _store[sc]=new Map(); return _store[sc]; }
+  // 26/12/26 (Henrique: "aparece no selecionado e nao aparece no ranking"): UMA estrela so por jogador, a mesma em todas as abas.
+  // Antes cada aba tinha a sua lista. Agora todas usam a mesma (sel-<clube>-unica); as listas antigas ficam guardadas, intactas.
+  // _canon liga a mesma pessoa: Footlink -> chave do ranking, clube antigo -> clube de hoje (config/selecionados_alias.json).
+  let _alias={fl:{},pk:{},fb:{}};
+  function _flId(k){ const m=/footlink\.app\/atletas\/(\d+)/.exec(k); return m?m[1]:null; }
+  function _canon(k){ k=String(k); const i=_flId(k); if(i) return _alias.fl[i]||'https://web.footlink.app/atletas/'+i; return _alias.pk[k]||k; }
+  class SelMapa extends Map { has(k){ return super.has(_canon(k)); } get(k){ return super.get(_canon(k)); } delete(k){ return super.delete(_canon(k)); } set(k,o){ return super.set(_canon(k),o); } }
+  const _todos=new SelMapa();
+  function _map(sc){ return _todos; }
+  function _junta(o,sc){ const a=o.abas&&o.abas.length?o.abas:[sc], v=_todos.get(o.pk); const n=v||o; n.abas=[...new Set((v?v.abas||[]:[]).concat(a))]; _todos.set(o.pk,n); }
   function _snap(r){ return { pk:r.primary_key, player:r.Player, team:r['Team within selected timeframe']||r.Team||'',
     league:r.league||'', pos:r.position_group_pt||'', age:(r.Age!=null?Math.floor(r.Age):''),
     height:r.Height||'', value:r['Market value']||0, contract:r['Contract expires']||'',
     csrc:r.contract_source||'', overall:(r.overall!=null?Number(r.overall).toFixed(1):''),
     rank:(r.rank!=null?r.rank:''), foot:r.Foot||'', country:r['Birth country']||'', bota:!!r.isClube }; }
-  function _saveLocal(sc){ try{ localStorage.setItem('sel-'+RK_CLUBE.id+'-'+sc, JSON.stringify([..._map(sc).values()])); }catch(e){} }
-  function _load(sc){ try{ (JSON.parse(localStorage.getItem('sel-'+RK_CLUBE.id+'-'+sc)||'[]')||[]).forEach(o=>{ if(o&&o.pk!=null) _map(sc).set(String(o.pk),o); }); }catch(e){} }
+  function _chave(){ return 'sel-'+RK_CLUBE.id+'-unica'; }
+  function _saveLocal(sc){ try{ localStorage.setItem(_chave(), JSON.stringify([..._todos.values()])); }catch(e){} }
+  let _leu=false;
+  function _load(sc){ if(_leu) return; _leu=true; try{ const novo=localStorage.getItem(_chave());
+    if(novo!=null){ (JSON.parse(novo)||[]).forEach(o=>{ if(o&&o.pk!=null) _junta(o,'ranking'); }); return; }
+    SCOPES.forEach(function(s){ (JSON.parse(localStorage.getItem('sel-'+RK_CLUBE.id+'-'+s)||'[]')||[]).forEach(o=>{ if(o&&o.pk!=null) _junta(o,s); }); }); if(_todos.size) _saveLocal(); }catch(e){} }
+  // chegou o de-para: refaz a lista com a chave certa (junta quem estava duas vezes) e repinta
+  function _aplicaAlias(a){ if(!a||!a.pk) return; _load(); if(!_todos.size){ _alias={fl:a.fl||{},pk:a.pk||{},fb:a.fb||{}}; return; } _alias={fl:a.fl||{},pk:a.pk||{},fb:a.fb||{}}; const v=[..._todos.values()]; Map.prototype.clear.call(_todos); v.forEach(o=>_junta(o,'ranking')); _saveLocal(); refreshStars(); _renderChips(); SCOPES.forEach(s=>{ if(_view[s]) _rerender(s); }); }
+  fetch('/api/selecionados_alias').then(r=>r.ok?r.json():Promise.reject()).catch(()=>fetch('data/selecionados_alias.json').then(r=>r.ok?r.json():null)).then(a=>setTimeout(()=>_aplicaAlias(a),0)).catch(()=>{});
   function _save(sc){ _saveLocal(sc); _fbWrite(sc); }
   function _count(){ document.querySelectorAll('.sel-chip-wrap').forEach(w=>{}); }
   function _escA(s){ return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
-  function refreshStars(sc){ document.querySelectorAll('.sel-star[data-scope="'+sc+'"]').forEach(s=>{ const on=_map(sc).has(s.getAttribute('data-pk')); s.classList.toggle('on',on); s.innerHTML=on?'&#9733;':'&#9734;'; }); }
+  function refreshStars(sc){ document.querySelectorAll('.sel-star').forEach(s=>{ const on=_map(sc).has(s.getAttribute('data-pk')); s.classList.toggle('on',on); s.innerHTML=on?'&#9733;':'&#9734;'; }); }
   function _rerender(sc){
     if(sc==='ranking'){ if(typeof applyFilters==='function') applyFilters(); }
     else if(sc==='goleiros'){ if(typeof applyFiltersGK==='function') applyFiltersGK(); }
@@ -6821,7 +6949,8 @@ function toggleTheme() {
     else if(sc==='footlink'){ if(typeof footlinkRender==='function') footlinkRender(); }
   }
   function _renderChips(){
-    document.querySelectorAll('.sel-chip-wrap').forEach(w=>{ const sc=w.getAttribute('data-scope'); const n=_map(sc).size, on=!!_view[sc];
+    try{ const _st=document.getElementById('s-selecionados'); if(_st&&_st.classList.contains('active')&&window.selTodosRender) setTimeout(window.selTodosRender,0); }catch(e){}   // 26/12/26: a lista de todos acompanha qualquer mudanca de estrela
+    document.querySelectorAll('.sel-chip-wrap').forEach(w=>{ const sc=w.getAttribute('data-scope'); const n=window.selList(sc).length, on=!!_view[sc];
       const cloud=' title="As seleções ficam guardadas neste navegador, separadas por contexto (Geral e cada clube)"';
       let h='<button class="sel-chip'+(on?' on':'')+'"'+cloud+' onclick="selToggleView(\''+sc+'\')">&#9733; '+(on?'Selecionados':'Ver selecionados')+' ('+n+')</button>';
       if(on) h+='<span class="sel-chip-tools"><button class="sel-mini" id="selCopyBtn-'+sc+'" onclick="selCopy(\''+sc+'\')">Copiar</button><button class="sel-mini" onclick="selCsv(\''+sc+'\')">CSV</button><button class="sel-mini" onclick="selClear(\''+sc+'\')">Limpar</button></span>';
@@ -6855,38 +6984,113 @@ function toggleTheme() {
   // ---- API ----
   window.selHas=function(sc,pk){ return _map(sc).has(String(pk)); };
   window.selViewOn=function(sc){ return !!_view[sc]; };
+  // 26/12/26 (Henrique): antes da estrela, um campinho para incluir o jogador num campograma do Scout Center (Rio Ave, Olympiacos...).
+  // So aparece dentro do hub (:5600) e so para chave de jogador do ranking (nome - clube - liga); o hub mostra a janela e grava.
+  const CG_HUB=(function(){ try{ return window.parent!==window && /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !/^\/site/.test(location.pathname); }catch(e){ return false; } })();
+  let _cgM={}, _cgC={}; const cgSvg=function(ms,cl){ /* ms = [[clube, campograma, posicao]]; mais de um clube = campinho dividido */
+    var cs=[],nm=[]; (ms||[]).forEach(function(m){ var c=cl[m[0]]; if(!c) return; if(cs.indexOf(c.cor)<0) cs.push(c.cor); nm.push(m[1]+' ('+m[2]+')'); });
+    var w=16/(cs.length||1), f=cs.map(function(c,i){ return '<rect x="'+(i*w)+'" y="0" width="'+w+'" height="11" fill="'+c+'"/>'; }).join(''), k=cs.length?'#fff':'currentColor', o=cs.length?1.6:.6;
+    return {on:!!cs.length, t:cs.length?'Já está em: '+nm.join(' · ')+'. Clique para incluir em outro.':'Incluir num campograma (Rio Ave, Olympiacos...)',
+      h:'<svg viewBox="0 0 16 11" width="15" height="11" aria-hidden="true" style="border-radius:2px">'+f+'<rect x="'+o+'" y="'+o+'" width="'+(16-2*o)+'" height="'+(11-2*o)+'" rx="'+(cs.length?0:1.2)+'" fill="none" stroke="'+k+'" stroke-width="'+(cs.length?.9:1.2)+'"/><line x1="8" y1="'+o+'" x2="8" y2="'+(11-o)+'" stroke="'+k+'" stroke-width="'+(cs.length?.9:1.2)+'"/><circle cx="8" cy="5.5" r="1.9" fill="none" stroke="'+k+'" stroke-width="'+(cs.length?.9:1.2)+'"/></svg>'}; };
+  window.cgBtn=function(pk){ if(!CG_HUB) return ''; pk=window.cgChave(pk); if(!pk) return '';
+    const c=cgSvg(_cgM[pk],_cgC); return '<span class="cg-add'+(c.on?' on':'')+'" data-pk="'+_escA(pk)+'" title="'+_escA(c.t)+'">'+c.h+'</span>'; };
+  // 26/12/26 (Henrique): quem ja esta num campograma fica com o campinho na cor do clube (verde Rio Ave, vermelho Olympiacos, roxo Nottingham)
+  if(CG_HUB){ const q=()=>{ try{ window.parent.postMessage({scoutcenter:'campograma-consulta'},'*'); }catch(e){} }; q(); window.addEventListener('focus',q);
+    window.addEventListener('message',ev=>{ const d=ev.data; if(!d||d.scoutcenter!=='campograma-estado'||!d.mapa||ev.source!==window.parent) return; _cgM=d.mapa; _cgC=d.clubes||{};
+      document.querySelectorAll('.cg-add').forEach(b=>{ const c=cgSvg(_cgM[b.getAttribute('data-pk')],_cgC); if(b.title===c.t&&b.classList.contains('on')===c.on) return; b.innerHTML=c.h; b.title=c.t; b.classList.toggle('on',c.on); }); }); }
   window.selStar=function(sc,pk){ if(pk==null) return ''; const on=_map(sc).has(String(pk));
-    return '<span class="sel-star'+(on?' on':'')+'" data-scope="'+sc+'" data-pk="'+_escA(pk)+'" title="Selecionar / remover desta aba">'+(on?'&#9733;':'&#9734;')+'</span>'; };
+    return window.cgBtn(pk)+'<span class="sel-star'+(on?' on':'')+'" data-scope="'+sc+'" data-pk="'+_escA(pk)+'" title="Selecionar / remover desta aba">'+(on?'&#9733;':'&#9734;')+'</span>'; };
   window.selToggle=function(sc,pk){ const k=String(pk), m=_map(sc);
     if(m.has(k)) m.delete(k);
     else {
       const resolve=_resolvers[sc];
       const r=resolve?resolve(k):((typeof _allData!=='undefined'&&_allData)?_allData.find(x=>String(x.primary_key)===k):null);
-      if(!r) return; const s=_snap(r); s.pk=k; if(r._extra) Object.assign(s,r._extra); m.set(k,s);   // snap.pk = chave usada (round-trip p/ chaves sinteticas); _extra = campos proprios da aba (ex. Footlink)
+      if(!r) return; const s=_snap(r); s.pk=k; if(r._extra) Object.assign(s,r._extra); s.abas=[sc]; m.set(k,s);   // snap.pk = chave usada (round-trip p/ chaves sinteticas); _extra = campos proprios da aba (ex. Footlink)
     }
-    _save(sc); refreshStars(sc); _renderChips(); if(_view[sc]) _rerender(sc); };
+    _save(sc); refreshStars(sc); _renderChips(); SCOPES.forEach(function(x){ if(_view[x]) _rerender(x); }); };
   window.selToggleView=function(sc){ _view[sc]=!_view[sc]; _renderChips(); _rerender(sc); };
-  window.selClear=function(sc){ const m=_map(sc); if(!m.size) return; if(!confirm('Remover os '+m.size+' selecionados desta aba (vale pra todos)?')) return; m.clear(); _save(sc); refreshStars(sc); _renderChips(); _rerender(sc); };
+  window.selClear=function(sc){ const l=window.selList(sc); if(!l.length) return; if(!confirm('Tirar a estrela destes '+l.length+' jogadores? A estrela é uma só: eles saem dos selecionados em todas as abas.')) return;
+    try{ localStorage.setItem(_chave()+'-antes-de-limpar', JSON.stringify([..._todos.values()])); }catch(e){}
+    l.forEach(function(o){ _todos.delete(o.pk); }); _save(sc); refreshStars(sc); _renderChips(); _rerender(sc); };
   window.selRegisterResolver=function(sc,fn){ _resolvers[sc]=fn; };
   // Lista os selecionados GUARDADOS (snapshots do Firestore/localStorage). Serve pra
   // uma aba mostrar quem foi selecionado mesmo que o jogador nao esteja mais na base
   // dela: selecionado so sai da lista na mao (estrela ou Limpar), nunca por sumir do
   // filtro/da base.
-  window.selList=function(sc){ return [..._map(sc).values()]; };
+  // goleiro fica com a aba Goleiros; Footlink lista a parte só quem foi marcado lá; o resto vê todos
+  window.selList=function(sc){ const v=[..._todos.entries()].map(function(e){ e[1].pk=e[0]; return e[1]; }), g=function(o){ return /Goleiro/.test(o.pos||''); };
+    return sc==='goleiros'?v.filter(g):sc==='footlink'?v.filter(function(o){ return (o.abas||[]).indexOf('footlink')>=0; }):v.filter(function(o){ return !g(o); }); };
+  window.cgChave=function(pk){ const k=_canon(pk); if(k.split(' - ').length>=3) return k; const i=_flId(k); if(i&&_alias.fb[i]) return _alias.fb[i];
+    const o=_todos.get(k), j=o?{nome:o.player,clube:o.team}:(typeof _flByKey!=='undefined'&&_flByKey.get(String(pk)))||null; return j?(j.nome||'?')+' - '+(j.clube||j.clube_footlink||'?')+' - Footlink':null; };
+  // 26/12/26 (Henrique): todos os selecionados, de todas as abas, num lugar so (secao Selecionados / item do Radar no hub)
+  const SEL_ROT={ranking:'Ranking',goleiros:'Goleiros',contratos:'Fim de Contrato',ranking2:'Ranking 2',contratos2:'Contratos 2',mundial:'Mundial',rankfisico:'Ranking Físico',footlink:'Footlink'};
+  window.selTodos=function(){ return [..._todos.entries()].map(function(e){ return {pk:e[0],snap:e[1],abas:(e[1].abas||['ranking']).filter(function(a){ return SEL_ROT[a]; })}; }); };
+  // filtros numa linha (posicao, nacionalidade, liga, idade, aba) e ordem por coluna: clicar no titulo ordena, clicar de novo inverte
+  const SELT_SUL=['Brazil','Argentina','Uruguay','Colombia','Paraguay','Chile','Ecuador','Peru','Bolivia','Venezuela'];
+  const SELT_LSUL=/^(Brasil|Argentina|Uruguai|Paraguai|Chile|Colombia|Equador|Peru|Bolivia|Venezuela)/, SELT_LAM=/^(Brasil|Argentina|Uruguai|Paraguai|Chile|Colombia|Equador|Peru|Bolivia|Venezuela|EUA|Mexico)/;
+  const SELT_POS=['Goleiro','Lateral Direito','Zagueiro - Direita','Zagueiro - Esquerda','Lateral Esquerdo','Volante','Medio','Meia','Extremo - Direita','Extremo - Esquerda','Atacante'];
+  let _seltOrd={c:'nota',d:-1}, _seltIdx=null, _seltDe=null;
+  function _seltReg(pk){ const a=(typeof _allData!=='undefined'&&_allData)||[]; if(_seltDe!==a||!_seltIdx){ _seltDe=a; _seltIdx=new Map(a.map(function(r){ return [String(r.primary_key),r]; })); } return _seltIdx.get(String(pk)); }
+  function _seltSel(id,fixas,uma,rot){ const el=document.getElementById(id), v=el.value, h=fixas.map(function(o){ return '<option value="'+_escA(o[0])+'">'+_escA(o[1])+'</option>'; }).join('')+(uma.length?'<optgroup label="'+rot+'">'+uma.map(function(o){ return '<option value="'+_escA(o[0])+'">'+_escA(o[1])+'</option>'; }).join('')+'</optgroup>':'');
+    if(el._h!==h){ el._h=h; el.innerHTML=h; el.value=v; if(el.selectedIndex<0) el.selectedIndex=0; } return el.value; }
+  window.selTodosLimpa=function(){ ['seltBusca','seltId1','seltId2'].forEach(function(i){ document.getElementById(i).value=''; }); ['seltPos','seltNac','seltLiga','seltAba'].forEach(function(i){ document.getElementById(i).selectedIndex=0; }); window.selTodosRender(); };
+  window.selTodosOrdena=function(c){ _seltOrd=_seltOrd.c===c?{c:c,d:-_seltOrd.d}:{c:c,d:c==='nota'?-1:1}; window.selTodosRender(); };
+  window.selTodosRender=function(){ const cx=document.getElementById('seltCorpo'); if(!cx) return;
+    const T=window.selTodos().map(function(x){ const o=x.snap, r=_seltReg(x.pk)||{}; const id=r.Age!=null?r.Age:o.age;
+      return {pk:x.pk, abas:x.abas, fora:!r.primary_key, nome:String(r.Player||o.player||x.pk).trim(), time:r['Team within selected timeframe']||o.team||'', liga:r.league||o.league||'', pos:r.position_group_pt||o.pos||'', pais:o.country||r['Birth country']||'', idade:id==null||id===''?null:Math.floor(+id), nota:r.overall!=null?+r.overall:(parseFloat(o.overall)||null), contrato:String(r['Contract expires']||o.contract||'').slice(0,10).replace(/^(\d\d)\/(\d\d)\/(\d{4})$/,'$3-$2-$1')}; });
+    const uni=function(k){ return [...new Set(T.map(function(x){ return x[k]; }).filter(Boolean))]; };
+    const ps=uni('pos').sort(function(a,b){ return (SELT_POS.indexOf(a)+99)%99-(SELT_POS.indexOf(b)+99)%99; });
+    const vp=_seltSel('seltPos',[['','Todas as posições'],['g:Lateral','Laterais'],['g:Zagueiro','Zagueiros'],['g:Extremo','Extremos']],ps.map(function(p){ return [p,p]; }),'Uma posição');
+    const vn=_seltSel('seltNac',[['','Todas as nacionalidades'],['br','Só brasileiros'],['sax','Só sul-americanos (sem brasileiros)'],['sa','Brasileiros + sul-americanos']],uni('pais').sort().map(function(p){ return ['n:'+p,p]; }),'Uma nacionalidade');
+    const vl=_seltSel('seltLiga',[['','Todas as ligas'],['am','Só ligas das Américas (com México e EUA)'],['sul','Só ligas sul-americanas'],['br','Só ligas do Brasil'],['fora','Fora do Brasil']],uni('liga').sort().map(function(p){ return ['l:'+p,p]; }),'Uma liga');
+    const va=_seltSel('seltAba',[['','Todas as abas']],SCOPES.map(function(sc){ return [sc,T.filter(function(x){ return x.abas.indexOf(sc)>=0; }).length]; }).filter(function(a){ return a[1]; }).map(function(a){ return [a[0],SEL_ROT[a[0]]+' ('+a[1]+')']; }),'Marcado em');
+    const nu=function(t){ return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); }, q=nu(document.getElementById('seltBusca').value||'').trim(), i1=+document.getElementById('seltId1').value||0, i2=+document.getElementById('seltId2').value||0;
+    const L=T.filter(function(x){ const br=x.pais==='Brazil', sa=SELT_SUL.indexOf(x.pais)>=0;
+      if(q&&nu(x.nome+' '+x.time).indexOf(q)<0) return false;
+      if(vp&&(vp.slice(0,2)==='g:'?x.pos.indexOf(vp.slice(2))!==0:x.pos!==vp)) return false;
+      if((vn==='br'&&!br)||(vn==='sa'&&!sa)||(vn==='sax'&&(!sa||br))||(vn.slice(0,2)==='n:'&&x.pais!==vn.slice(2))) return false;
+      if((vl==='am'&&!SELT_LAM.test(x.liga))||(vl==='sul'&&!SELT_LSUL.test(x.liga))||(vl==='br'&&!/^Brasil/.test(x.liga))||(vl==='fora'&&/^Brasil/.test(x.liga))||(vl.slice(0,2)==='l:'&&x.liga!==vl.slice(2))) return false;
+      if((i1&&(x.idade==null||x.idade<i1))||(i2&&(x.idade==null||x.idade>i2))) return false;
+      return !va||x.abas.indexOf(va)>=0; });
+    const oc=_seltOrd.c, od=_seltOrd.d, val=function(x){ return oc==='abas'?x.abas.map(function(s){ return SEL_ROT[s]; }).join(' '):oc==='pos'?(SELT_POS.indexOf(x.pos)<0?null:SELT_POS.indexOf(x.pos)):x[oc]; };
+    L.sort(function(a,b){ const u=val(a), v=val(b), nu1=u==null||u==='', nv=v==null||v===''; if(nu1||nv) return nu1-nv; return (typeof u==='number'?u-v:String(u).localeCompare(String(v),'pt'))*od || (b.nota||0)-(a.nota||0); });   // sem dado fica sempre no fim
+    document.getElementById('seltInfo').textContent=L.length+' de '+T.length;
+    if(!T.length){ cx.innerHTML='<p class="selt-info">Ninguém selecionado ainda. Marque a estrela ao lado do jogador em qualquer aba.</p>'; return; }
+    const E=function(t){ return _escA(t==null?'':String(t)); }, dt=function(c){ const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(c); return m?m[3]+'/'+m[2]+'/'+m[1]:c; };
+    const COL=[['nome','Jogador',''],['time','Time',''],['liga','Liga',''],['pos','Posição',''],['pais','País',''],['idade','Idade','n'],['nota','Nota','n'],['contrato','Contrato',''],['abas','Marcado em','']];
+    cx.innerHTML='<table class="selt-tab"><colgroup><col style="width:62px"><col style="width:18%"><col style="width:14%"><col style="width:12%"><col style="width:13%"><col style="width:8%"><col style="width:66px"><col style="width:70px"><col style="width:100px"><col></colgroup><thead><tr><th></th>'+COL.map(function(c){ return '<th class="'+c[2]+(oc===c[0]?' ord':'')+'" data-ord="'+c[0]+'" title="Ordenar por '+c[1].toLowerCase()+'">'+c[1]+(oc===c[0]?(od>0?' ▲':' ▼'):'')+'</th>'; }).join('')+'</tr></thead><tbody>'+
+      (L.length?L.map(function(x){ const tem3=String(x.pk).split(' - ').length>=3, ab=x.abas.map(function(sc){ return SEL_ROT[sc]; });
+        return '<tr><td>'+selStar(x.abas[0],x.pk)+'</td><td title="'+E(x.nome)+'"><span class="selt-nome" data-dos="'+E(x.pk)+'"'+(tem3?'':' style="cursor:default"')+'>'+E(x.nome)+'</span>'+(x.fora?' <span class="selt-aba" title="Não está no ranking deste período (poucos minutos ou saiu da liga): os dados são do dia em que foi marcado">fora do ranking</span>':'')+'</td><td title="'+E(x.time)+'">'+E(x.time)+'</td><td title="'+E(x.liga)+'">'+E(x.liga)+'</td><td>'+E(x.pos)+'</td><td title="'+E(x.pais)+'">'+E(x.pais)+'</td><td class="n">'+E(x.idade)+'</td><td class="n"><b>'+(x.nota==null?'':x.nota.toFixed(1))+'</b></td><td>'+E(dt(x.contrato))+'</td><td title="'+E(ab.join(', '))+'">'+ab.map(function(a){ return '<span class="selt-aba">'+a+'</span>'; }).join('')+'</td></tr>'; }).join(''):'<tr><td colspan="10">Nenhum jogador com esses filtros.</td></tr>')+'</tbody></table>'; };
+  document.addEventListener('click', function(ev){ const sec=document.getElementById('s-selecionados'); if(!sec||!sec.contains(ev.target)) return;
+    const th=ev.target.closest&&ev.target.closest('.selt-tab th[data-ord]'); if(th){ window.selTodosOrdena(th.getAttribute('data-ord')); return; }
+    const n=ev.target.closest&&ev.target.closest('.selt-nome[data-dos]'); if(n&&String(n.getAttribute('data-dos')).split(' - ').length>=3&&typeof abrirDossie==='function'){ abrirDossie(n.getAttribute('data-dos')); return; }
+    if(ev.target.closest&&ev.target.closest('.sel-star')) setTimeout(window.selTodosRender, 0); });
+  // Ponte dos favoritos: outra tela do Scout Center (ex.: Similaridade) pede para marcar/consultar a estrela; o hub (:5600) repassa.
+  window.addEventListener('message', function(ev){ const d=ev.data;
+    if(!d||d.scoutcenter!=='favorito'||!/^http:\/\/(localhost|127\.0\.0\.1):5600$/.test(ev.origin)) return;
+    const faz=function(vez){
+      if(!(typeof _allData!=='undefined'&&_allData&&_allData.length)){ if(vez<120) setTimeout(function(){ faz(vez+1); },500); return; }
+      const reg=function(pk){ return _allData.find(function(x){ return String(x.primary_key)===String(pk); }); };
+      const aba=function(pk){ const r=reg(pk); return r&&/Goleiro/.test(r.position_group_pt||'')?'goleiros':'ranking'; };
+      let fora=null;
+      if(d.pk){ if(reg(d.pk)||window.selHas(aba(d.pk),d.pk)) window.selToggle(aba(d.pk),d.pk); else fora=d.pk; }
+      const mapa={}; (d.consulta||[]).concat(d.pk?[d.pk]:[]).forEach(function(pk){ mapa[pk]=SCOPES.some(function(sc){ return _map(sc).has(String(pk)); }); });
+      try{ ev.source.postMessage({scoutcenter:'favorito-estado', mapa:mapa, fora:fora},'*'); }catch(e){}
+    }; faz(0); });
   window.addEventListener('storage', function(e){
-    const k=String(e.key||''); const sc=SCOPES.find(x=>k.endsWith('sel-'+RK_CLUBE.id+'-'+x)); if(!sc||e.newValue==null) return;
-    try{ const a=JSON.parse(e.newValue)||[], m=_map(sc); m.clear(); a.forEach(o=>{ if(o&&o.pk!=null) m.set(String(o.pk),o); }); }catch(x){ return; }
-    refreshStars(sc); _renderChips(); if(_view[sc]) _rerender(sc);
+    if(!String(e.key||'').endsWith(_chave())||e.newValue==null) return;
+    try{ const a=JSON.parse(e.newValue)||[]; Map.prototype.clear.call(_todos); a.forEach(o=>{ if(o&&o.pk!=null) _junta(o,'ranking'); }); }catch(x){ return; }
+    refreshStars(); _renderChips(); SCOPES.forEach(x=>{ if(_view[x]) _rerender(x); });
   });
   window.selInit=function(){ SCOPES.forEach(_load); _renderChips(); _fbInit(); };
-  window.selCsv=function(sc){ const arr=[..._map(sc).values()]; if(!arr.length){ alert('Nenhum selecionado nesta aba.'); return; }
+  window.selCsv=function(sc){ const arr=window.selList(sc); if(!arr.length){ alert('Nenhum selecionado nesta aba.'); return; }
     const cols=['player','team','league','pos','age','height','value','contract','csrc','overall','rank','foot','country'];
     const head=['Jogador','Time','Liga','Posicao','Idade','Altura','ValorMercado','Contrato','Fonte','Overall','RankLigaPos','Pe','Pais'];
     const c=v=>{ v=(v==null?'':String(v)); return /[";\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; };
     const csv=[head.join(';')].concat(arr.map(o=>cols.map(k=>c(o[k])).join(';'))).join('\r\n');
     const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'}));
     a.download='selecionados_'+sc+'.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1500); };
-  window.selCopy=function(sc){ const arr=[..._map(sc).values()]; if(!arr.length){ alert('Nenhum selecionado nesta aba.'); return; }
+  window.selCopy=function(sc){ const arr=window.selList(sc); if(!arr.length){ alert('Nenhum selecionado nesta aba.'); return; }
     const cols=['player','team','league','pos','age','contract','overall','rank'];
     const head=['Jogador','Time','Liga','Pos','Idade','Contrato','Overall','Rank'];
     const txt=[head.join('\t')].concat(arr.map(o=>cols.map(k=>o[k]==null?'':o[k]).join('\t'))).join('\n');
@@ -6895,6 +7099,7 @@ function toggleTheme() {
     if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(fb); else fb(); };
   // clique nas estrelas via delegacao em CAPTURE (impede o clique de propagar pra linha)
   document.addEventListener('click', function(ev){
+    const cg=ev.target.closest&&ev.target.closest('.cg-add'); if(cg){ ev.stopPropagation(); ev.preventDefault(); try{ window.parent.postMessage({scoutcenter:'campograma', pk:cg.getAttribute('data-pk')},'*'); }catch(e){} return; }
     const st=ev.target.closest&&ev.target.closest('.sel-star'); if(st){ ev.stopPropagation(); ev.preventDefault(); window.selToggle(st.getAttribute('data-scope'), st.getAttribute('data-pk')); }
   }, true);
 })();
@@ -7542,7 +7747,7 @@ function indFiltReset() {
 const _FIS_ROT = { sup: 'SUPERIOR', sim: 'SIMILAR', bax: 'ABAIXO' };
 function fisBolt(pk) {
   const o = _fisClass.get(pk);
-  if (!o) return '';
+  if (!o) return '<span class="fis-bolt fis-vazio" title="Sem físico do SkillCorner para comparar com a referência"></span>';   // 26/12/26: lugar reservado, para a linha não andar
   const meta = _fisRefMeta[o.pos] || {};
   const ref = meta.nome || 'referência';
   const sign = o.z > 0 ? '+' : '';
@@ -12891,13 +13096,11 @@ function fecharFicha() {
 window.addEventListener('message', e => { if (e.data && e.data.fichaFechar) fecharFicha(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('fichaOverlay')) fecharFicha(); });
 
-function shortName(r) {
-  const rank = r.rank || '';
-  const name = r.Player || '';
-  const team = (r['Team within selected timeframe']||'').substring(0,3).toUpperCase();
-  const rankTag = rank ? `<span style="font-size:9px;opacity:.45;margin-right:3px">#${rank}</span>` : '';
-  const ageTag = r.Age ? `<span style="font-size:8px;margin-left:3px">${ageDisplay(r.Age)}</span>` : '';
-  return rankTag + ogolLink(name, r['Team within selected timeframe'], name + ' (' + team + ')') + ageTag;
+function shortName(r) {   // 26/12/26 (Henrique): tudo numa linha so; se faltar largura, quem corta e o time/idade, nunca o nome
+  const time = r['Team within selected timeframe'] || '';
+  const nome = r.Player || '';
+  const dica = [nome, time, r.Age ? r.Age + ' anos' : ''].filter(Boolean).join(' · ').replace(/"/g,'&quot;');
+  return `<span class="sr-l1" title="${dica}"><span class="sr-n0">${r.rank ? '<i class="sr-pos">#' + r.rank + '</i>' : ''}${ogolLink(nome, time, nome)}</span>${time ? '<span class="sr-n2">(' + time.substring(0,3).toUpperCase() + ')</span>' : ''}${r.Age ? '<span class="sr-n2">' + ageDisplay(r.Age) + '</span>' : ''}</span>`;
 }
 
 function getScoutList(r) {
@@ -13090,6 +13293,8 @@ function subrankToggleSl(lista) {
 function renderSubRankSlBar() {
   const bar = document.getElementById('subrankSlBar');
   if (!bar) return;
+  const fp = document.getElementById('fpBar'); if (fp && bar.parentElement !== fp) fp.appendChild(bar);   // 26/12/26: legenda na mesma linha dos perfis
+  bar.classList.toggle('sem-listas', !Object.keys(_scoutLists || {}).length);   // listas vazias: M/B/Y nao aparece
   const items = [
     {lista:'main', label:'M', text:'MAIN LIST', cssVar:'--sl-main'},
     {lista:'backup', label:'B', text:'BACKUP LIST', cssVar:'--sl-backup'},
@@ -13099,7 +13304,7 @@ function renderSubRankSlBar() {
     const active = _subrankSlFilter === it.lista;
     return `<button class="subrank-sl-btn" data-lista="${it.lista}" onclick="subrankToggleSl('${it.lista}')" style="display:inline-flex;align-items:center;gap:4px;background:transparent;border:none;cursor:pointer;padding:2px 6px;opacity:${(!_subrankSlFilter||active)?'1':'.4'}">
       <span class="sl-badge sl-${it.lista}" style="font-size:8px">${it.label}</span>
-      <span style="font-size:10px;font-family:var(--font-head);color:var(--rk-muted);letter-spacing:.5px">${it.text}</span>
+      <span class="sl-tx" style="font-size:10px;font-family:var(--font-head);color:var(--rk-muted);letter-spacing:.5px">${it.text}</span>
     </button>`;
   }).join('') + `<span style="display:inline-flex;align-items:center;gap:9px;margin-left:12px;padding-left:12px;border-left:1px solid var(--rk-border)">
     <span style="font-size:9px;font-family:var(--font-head);color:var(--rk-muted);letter-spacing:.5px">FIM DE CONTRATO:</span>
