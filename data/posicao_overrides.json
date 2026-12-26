@@ -971,6 +971,105 @@
       "old_group": "Medio",
       "nota": "",
       "data": "2026-12-26"
+    },
+    {
+      "player": "E. Martínez",
+      "team": "Vitória",
+      "league": "Brasil A",
+      "new_group": "Volante",
+      "old_group": "Medio",
+      "nota": "",
+      "data": "2026-12-26"
+    },
+    {
+      "player": "Thiago Maia",
+      "team": "Internacional",
+      "league": "Brasil A",
+      "new_group": "Volante",
+      "old_group": "Medio",
+      "nota": "",
+      "data": "2026-12-26"
+    },
+    {
+      "player": "M. Villasanti",
+      "team": "Grêmio",
+      "league": "Brasil A",
+      "new_group": "Volante",
+      "old_group": "Medio",
+      "nota": "",
+      "data": "2026-12-26"
+    },
+    {
+      "player": "Danilo",
+      "team": "Botafogo",
+      "league": "Brasil A",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-12-26"
+    },
+    {
+      "player": "Nonato",
+      "team": "Fluminense",
+      "league": "Brasil A",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-12-26"
+    },
+    {
+      "player": "Martinelli",
+      "team": "Fluminense",
+      "league": "Brasil A",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-12-26"
+    },
+    {
+      "player": "Denilson",
+      "team": "Mirassol",
+      "league": "Brasil A",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-12-26"
+    },
+    {
+      "player": "Danielzinho",
+      "team": "São Paulo",
+      "league": "Brasil A",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-12-26"
+    },
+    {
+      "player": "Yago Felipe",
+      "team": "Chapecoense",
+      "league": "Brasil A",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-12-26"
+    },
+    {
+      "player": "Ronaldo",
+      "team": "Internacional",
+      "league": "Brasil A",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-12-26"
+    },
+    {
+      "player": "Eric Ramires",
+      "team": "Red Bull Bragantino",
+      "league": "Brasil A",
+      "new_group": "Medio",
+      "old_group": "Volante",
+      "nota": "",
+      "data": "2026-12-26"
     }
   ]
 }
